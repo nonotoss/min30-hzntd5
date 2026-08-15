@@ -1,6 +1,6 @@
 /* 30 MIN — cache hors-ligne.
    Change le numéro de version à chaque mise à jour du programme. */
-const CACHE = 'min30-v1';
+const CACHE = 'min30-v2';
 
 const CORE = [
   './', './index.html', './manifest.json',

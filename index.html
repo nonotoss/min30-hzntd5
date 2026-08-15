@@ -155,7 +155,7 @@ footer{border-top:1px solid rgba(138,148,163,.16);padding:18px 0 max(30px,env(sa
      dedie = démonstration d'un seul exercice
      multi = la vidéo en montre plusieurs → vh dit lequel prendre
    ========================================================= */
-const CAT={ech:"Échauffement",haut:"Haut du corps",bas:"Bas du corps",abdo:"Abdominaux & gainage",kb:"Kettlebell",boxe:"Boxe",cardio:"Cardio",etire:"Étirements"};
+const CAT={ech:"Échauffement",haut:"Haut du corps",bras:"Biceps & triceps",bas:"Bas du corps",abdo:"Abdominaux & gainage",kb:"Kettlebell",boxe:"Boxe",cardio:"Cardio",etire:"Étirements"};
 
 const EX={
 /* ---------- échauffement ---------- */
@@ -179,6 +179,14 @@ trx_row:{c:"haut",n:"Tirage aux sangles",v:"URxg5RPwWdc",vt:"Séance complète h
 trx_pompe:{c:"haut",n:"Pompes aux sangles",v:"PSpcwcUJn4I",vt:"5 exercices de pectoraux au TRX",vk:"multi",
  vh:"Cette vidéo montre 5 exercices. Prends uniquement le premier : la POMPE en suspension, dos au point d'ancrage, une poignée dans chaque main.",
  how:["Dos au point d'ancrage, une poignée dans chaque main, bras tendus devant la poitrine.","Avance les pieds pour te pencher en avant : plus tu es penché, plus c'est dur.","Descends en pliant les coudes jusqu'à ce que tes mains arrivent au niveau de la poitrine.","Repousse. Corps droit en permanence, pas de bassin qui s'affaisse."]},
+
+/* ---------- bras ---------- */
+curl:{c:"bras",n:"Curl marteau",v:"-3vQ5tTwubU",vt:"Curl aux haltères prise marteau",vk:"dedie",
+ how:["Debout, un haltère dans chaque main, bras le long du corps, paumes face à toi (prise marteau).","Monte les haltères vers les épaules en gardant les coudes collés au corps.","Ne balance pas le buste : si tu dois t'aider du dos, la charge est trop lourde.","Redescends en 3 secondes jusqu'à bras tendus. C'est la descente qui fait grossir le bras."]},
+dips:{c:"bras",n:"Dips sur le banc",v:"DYu2ry33Zuw",vt:"Comment bien effectuer les dips au banc",vk:"dedie",
+ how:["Assis au bord du banc, mains posées de chaque côté des hanches, doigts vers l'avant.","Avance les fesses dans le vide, jambes pliées à 90°, talons au sol.","Descends en pliant les coudes vers l'arrière, jusqu'à ce que les bras soient parallèles au sol. Pas plus bas.","Remonte sans verrouiller les coudes. Pour durcir : jambes tendues, ou un haltère posé sur les cuisses."]},
+triceps:{c:"bras",n:"Extension triceps",v:"TB_Idy--jaU",vt:"Extension triceps haltère — tuto",vk:"dedie",
+ how:["Assis sur le banc, dos droit, un haltère tenu à deux mains au-dessus de la tête, bras tendus.","Descends l'haltère derrière la nuque en pliant les coudes, coudes serrés et pointés vers le haut.","Seuls les avant-bras bougent : les coudes restent en place.","Remonte sans verrouiller complètement. Charge légère : c'est une articulation fragile après 45 ans."]},
 
 /* ---------- bas du corps ---------- */
 goblet:{c:"bas",n:"Goblet squat",v:"qdfyNNXX8l0",vt:"Goblet Squat haltère — tuto complet",vk:"dedie",
@@ -220,6 +228,8 @@ boxe_base:{c:"boxe",n:"Sac de frappe — les bases",v:"hwdFiliBLYw",vt:"Entraîn
 boxe_ench:{c:"boxe",n:"Enchaînements au sac",v:"_UdnqQwlqPo",vt:"5 enchaînements au sac de frappe",vk:"multi",
  vh:"La vidéo montre 5 enchaînements. N'essaie pas de tous les retenir : prends-en UN, fais-le pendant toute la séance, et change d'enchaînement la semaine suivante.",
  how:["Enchaînement le plus simple pour commencer : direct bras avant, direct bras arrière (jab-cross).","Frappe, puis reviens immédiatement en garde avant la frappe suivante.","Reste mobile sur tes appuis entre les séries, ne reste pas planté.","Souffle à chaque coup : c'est ce qui te permet de tenir la minute."]},
+boxe_pied:{c:"boxe",n:"Coups de pied (low kick)",v:"Uhsluqme6cQ",vt:"Apprendre le low kick — coup de pied",vk:"dedie",
+ how:["Pivote sur le pied d'appui, hanche qui tourne, et frappe avec le tibia — pas avec le pied.","Vise le milieu du sac, à hauteur de cuisse. Ne frappe jamais à hauteur de tête au début.","Garde les mains hautes pendant le coup de pied : c'est le réflexe qu'on perd en premier.","Va-y progressivement : les adducteurs et les hanches ne sont pas habitués, 5 à 10 coups par jambe suffisent au début."]},
 boxe_guide:{c:"boxe",n:"Séance de boxe guidée",v:"T2UotoEj0hs",vt:"Entraînement de 18 min sur sac de frappe — débutant",vk:"guide",
  how:["Séance filmée de 18 minutes, chronomètre inclus : tu lances et tu suis.","Alternative au format libre les jours où tu n'as pas envie de réfléchir."]},
 
@@ -241,87 +251,98 @@ etire_haut:{c:"etire",n:"Étirements haut du corps",v:"Gf8jkVlqvbI",vt:"Étireme
    repos et durée. Rien n'est laissé à l'interprétation.
    ========================================================= */
 const S=[
-{id:"lun",j:"Lundi",t:"Haut du corps",sig:"var(--signal)",f:"Force",dur:"30 min",
+{id:"lun",j:"Lundi",t:"Haut du corps & bras",sig:"var(--signal)",f:"Force",dur:"30 min",
  intro:"Charges de départ indiquées pour chaque exercice. Quand tu réussis toutes tes séries proprement, tu montes de 2 kg la fois suivante.",
  b:[
- ["Échauffement","4 min","",[["ech","Vidéo guidée · 4 min"],["corde","2 × 1 min · 30 s de repos entre les deux"]]],
+ ["Échauffement","3 min","",[["ech","Les 3 premières minutes de la vidéo"]]],
  ["Bloc A — 3 tours","8 min","Enchaîne les deux exercices sans pause, puis 45 s de repos avant le tour suivant.",[
    ["devcouche","3 séries × 10 répétitions · 10 kg dans chaque main · descente en 3 s"],
    ["rowing","3 séries × 12 répétitions par bras · 14 kg"]]],
- ["Bloc B — 3 tours","7 min","Même principe : les deux à la suite, puis 45 s de repos.",[
-   ["trx_pompe","3 séries × 12 répétitions · poids du corps · règle la difficulté avec l'inclinaison"],
+ ["Bloc B — 3 tours","6 min","Les deux à la suite, puis 40 s de repos.",[
+   ["trx_pompe","3 séries × 12 répétitions · poids du corps · règle la difficulté avec l\'inclinaison"],
    ["trx_row","3 séries × 12 répétitions · poids du corps"]]],
- ["Abdos","7 min","",[
-   ["devmilit","2 séries × 12 répétitions · 8 kg dans chaque main · 45 s de repos"],
-   ["roue","3 séries × 8 répétitions · à genoux · 45 s de repos"],
+ ["Bras — 3 tours","6 min","Les deux à la suite, puis 40 s de repos.",[
+   ["curl","3 séries × 12 répétitions · 10 kg dans chaque main · descente en 3 s"],
+   ["dips","3 séries × 12 répétitions · poids du corps · jambes pliées"]]],
+ ["Abdos","5 min","",[
+   ["roue","3 séries × 10 répétitions · à genoux · 40 s de repos"],
    ["gainlat","2 séries × 30 s de chaque côté"]]],
- ["Étirements","4 min","",[["etire_haut","Les 4 premières minutes de la vidéo"]]]]},
+ ["Étirements","2 min","",[["etire_haut","Les 2 premières minutes"]]]]},
 
-{id:"mar",j:"Mardi",t:"Boxe & abdos",sig:"var(--cool)",f:"Cardio",dur:"30 min",
- intro:"Format simple : 10 fois une minute de frappe, avec 30 secondes de repos entre chaque. Soit 15 minutes en tout. Bande-toi les poignets avant de commencer.",
+{id:"mar",j:"Mardi",t:"Sac de frappe & abdos",sig:"var(--cool)",f:"Cardio",dur:"30 min",
+ intro:"Format simple : 8 fois une minute de frappe, avec 30 secondes de repos entre chaque. Soit 12 minutes. Tu peux mélanger poings et coups de pied. Bande-toi les poignets avant de commencer.",
  b:[
- ["Échauffement","5 min","",[["ech","Vidéo guidée · 4 min"],["corde","1 × 1 min"]]],
- ["Sac de frappe","15 min","10 fois de suite : 1 minute de frappe, puis 30 secondes de repos. Les rounds impairs en frappes rapides et légères, les rounds pairs en frappes lentes et puissantes.",[
+ ["Échauffement","4 min","",[["ech","Les 3 premières minutes"],["corde","1 × 1 min"]]],
+ ["Sac de frappe","12 min","8 fois de suite : 1 minute de frappe, puis 30 secondes de repos. Rounds impairs en frappes rapides et légères, rounds pairs en frappes lentes et puissantes.",[
    ["boxe_base","À regarder une fois, avant la première séance"],
-   ["boxe_ench","Choisis 1 enchaînement et garde-le toute la séance"],
+   ["boxe_ench","Choisis 1 enchaînement de poings et garde-le toute la séance"],
+   ["boxe_pied","Ajoute des coups de pied sur 2 ou 3 rounds, pas plus au début"],
    ["boxe_guide","Ou lance cette séance guidée et suis-la à la place"]]],
- ["Abdos","8 min","",[["abdo8","Séance guidée · 8 min · tu suis la vidéo"]]],
- ["Étirements","2 min","",[["etire_haut","Épaules et pectoraux, 2 min"]]]]},
+ ["Abdos","12 min","",[
+   ["abdo10","Séance guidée · 10 min · tu suis la vidéo"],
+   ["gainlat","2 séries × 40 s de chaque côté"]]],
+ ["Étirements","2 min","",[["etire_haut","Épaules, pectoraux et hanches"]]]]},
 
 {id:"mer",j:"Mercredi",t:"Bas du corps",sig:"var(--signal)",f:"Force",dur:"30 min",
- intro:"Les jambes sont la plus grosse masse musculaire du corps : c'est la séance qui protège le mieux ton métabolisme pendant la perte de poids.",
+ intro:"Les jambes sont la plus grosse masse musculaire du corps : c\'est la séance qui protège le mieux ton métabolisme pendant la perte de poids.",
  b:[
- ["Échauffement","4 min","",[["ech","Vidéo guidée · 4 min"],["corde","2 × 1 min"]]],
+ ["Échauffement","3 min","",[["ech","Les 3 premières minutes de la vidéo"]]],
  ["Bloc A — 4 tours","9 min","Les deux à la suite, puis 45 s de repos.",[
    ["goblet","4 séries × 12 répétitions · 1 haltère de 14 kg tenu à deux mains · 2 s à la descente"],
    ["rdl","4 séries × 12 répétitions · 12 kg dans chaque main"]]],
  ["Bloc B — 3 tours","7 min","Les deux à la suite, puis 45 s de repos.",[
    ["bulgare","3 séries × 10 répétitions par jambe · 8 kg dans chaque main"],
    ["hipthrust","3 séries × 15 répétitions · 1 haltère de 14 kg sur les hanches"]]],
+ ["Mollets","3 min","",[["mollets","2 séries × 20 répétitions · 14 kg dans chaque main · 30 s de repos"]]],
  ["Abdos","6 min","",[
-   ["mollets","2 séries × 20 répétitions · 14 kg dans chaque main · 30 s de repos"],
    ["deadbug","3 séries × 10 répétitions de chaque côté · 30 s de repos"],
-   ["planche","3 séries × 40 s · 30 s de repos"]]],
- ["Étirements","4 min","",[["etire_bas","Les 4 premières minutes de la vidéo"]]]]},
+   ["planche","3 séries × 45 s · 30 s de repos"]]],
+ ["Étirements","2 min","",[["etire_bas","Les 2 premières minutes"]]]]},
 
-{id:"jeu",j:"Jeudi",t:"Cardio & abdos",sig:"var(--cool)",f:"Récupération active",dur:"30 min",
- intro:"Séance facile, volontairement. Elle ajoute de la dépense sans ajouter de fatigue — c'est ce qui permet de tenir six séances par semaine.",
+{id:"jeu",j:"Jeudi",t:"Cardio, bras & abdos",sig:"var(--cool)",f:"Récupération active",dur:"30 min",
+ intro:"Séance facile côté jambes : le cardio te sert d\'échauffement, on enchaîne directement. Elle ajoute de la dépense sans ajouter de fatigue.",
  b:[
- ["Échauffement","3 min","",[["mobilite","Les 3 premières minutes de la vidéo"]]],
- ["Cardio","15 min","Tapis ou elliptique, allure régulière pendant 15 minutes sans arrêt. Le test : tu dois pouvoir parler.",[
-   ["tapis","15 min en continu · allure modérée"]]],
- ["Abdos","10 min","",[["abdo10","Séance guidée · 10 min · tu suis la vidéo"]]],
+ ["Cardio","12 min","Tapis ou elliptique, allure régulière pendant 12 minutes sans arrêt. Démarre doucement les 3 premières minutes, ça remplace l\'échauffement. Le test : tu dois pouvoir parler.",[
+   ["tapis","12 min en continu · allure modérée"]]],
+ ["Bras — 3 tours","7 min","Les deux à la suite, puis 40 s de repos.",[
+   ["triceps","3 séries × 12 répétitions · 1 haltère de 10 kg à deux mains · charge légère"],
+   ["curl","3 séries × 12 répétitions · 10 kg dans chaque main"]]],
+ ["Abdos","9 min","",[["abdo8","Séance guidée · 8 min · tu suis la vidéo"],["roue","1 série × 12 répétitions pour finir"]]],
  ["Étirements","2 min","",[["etire_post","Les 2 premières minutes"]]]]},
 
 {id:"ven",j:"Vendredi",t:"Circuit complet",sig:"var(--gold)",f:"Force + cardio",dur:"30 min",
- intro:"Un seul bloc sans temps mort : c'est la séance qui dépense le plus par minute, et la plus dure mentalement. Si tu dois en sauter une dans la semaine, choisis celle-ci — jamais lundi ni mercredi.",
+ intro:"Un seul bloc sans temps mort : la séance qui dépense le plus par minute, et la plus dure mentalement. Si tu dois en sauter une dans la semaine, choisis celle-ci — jamais lundi ni mercredi.",
  b:[
- ["Échauffement","3 min","",[["ech","Vidéo guidée · 3 min"]]],
+ ["Échauffement","3 min","",[["ech","Les 3 premières minutes de la vidéo"]]],
  ["Circuit — 3 tours","17 min","Les 5 exercices à la suite : 40 secondes de travail, 20 secondes de repos pour chacun. Un tour dure 5 minutes. 1 minute de pause entre les tours.",[
    ["kb_swing","40 s · kettlebell de 8 kg"],
    ["trx_pompe","40 s · poids du corps"],
    ["stepup","40 s en alternant les jambes · 8 kg dans chaque main"],
    ["trx_row","40 s · poids du corps"],
    ["corde","40 s"]]],
- ["Abdos","6 min","",[
-   ["roue","3 séries × 10 répétitions · à genoux · 40 s de repos"],
+ ["Abdos","8 min","",[
+   ["roue","3 séries × 12 répétitions · à genoux · 40 s de repos"],
+   ["deadbug","2 séries × 12 répétitions de chaque côté"],
    ["gainlat","2 séries × 40 s de chaque côté"]]],
- ["Étirements","4 min","",[["etire_post","Les 4 premières minutes"]]]]},
+ ["Étirements","2 min","",[["etire_post","Les 2 premières minutes"]]]]},
 
 {id:"we",j:"Samedi ou dimanche",t:"Séance longue",sig:"var(--line)",f:"Complète",dur:"60 min",
  intro:"Le seul créneau où tu as du temps. On en profite pour un vrai échauffement, plus de séries, et un bloc cardio long qui pèse lourd dans la semaine.",
  b:[
- ["Échauffement","8 min","",[["mobilite","Vidéo guidée · 10 min, ou les 6 premières"],["corde","2 × 1 min"]]],
+ ["Échauffement","6 min","",[["mobilite","Les 5 premières minutes"],["corde","1 × 1 min"]]],
  ["Force — 3 tours","24 min","Les 5 exercices à la suite, puis 90 s de repos avant le tour suivant.",[
    ["goblet","3 séries × 12 répétitions · 14 kg"],
    ["devcouche","3 séries × 12 répétitions · 10 kg dans chaque main"],
    ["rdl","3 séries × 12 répétitions · 12 kg dans chaque main"],
    ["trx_row","3 séries × 12 répétitions · poids du corps"],
    ["bulgare","3 séries × 10 répétitions par jambe · 8 kg dans chaque main"]]],
- ["Cardio","12 min","Au choix : tapis, elliptique, ou 8 fois 1 minute de sac avec 30 s de repos.",[
-   ["tapis","12 min en continu · allure modérée"]]],
- ["Abdos","8 min","",[["abdo8b","Séance guidée · 8 min · tu suis la vidéo"]]],
- ["Étirements","8 min","",[["etire_bas","Vidéo guidée · 8 min"]]]]}
+ ["Bras & épaules — 3 tours","6 min","Les deux à la suite, puis 40 s de repos.",[
+   ["devmilit","3 séries × 12 répétitions · 8 kg dans chaque main"],
+   ["dips","3 séries × 12 répétitions · poids du corps"]]],
+ ["Cardio","8 min","Au choix : tapis, elliptique, ou 5 fois 1 minute de sac avec 30 s de repos.",[
+   ["tapis","8 min en continu · allure modérée"]]],
+ ["Abdos","10 min","",[["abdo8b","Séance guidée · 8 min"],["gainlat","2 séries × 45 s de chaque côté"]]],
+ ["Étirements","6 min","",[["etire_bas","Les 6 premières minutes"]]]]}
 ];
 
 /* ================= STOCKAGE ================= */
