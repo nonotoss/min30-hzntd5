@@ -117,9 +117,9 @@ footer{border-top:1px solid rgba(138,148,163,.16);padding:18px 0 max(30px,env(sa
 
 <header>
   <div class="wrap">
-    <div class="kicker">30 minutes · 6 jours · avant le petit-déjeuner</div>
-    <h1>Sec, pas <em>maigre</em></h1>
-    <div class="sub">Perdre du gras en gardant le muscle. Charges, séries et durées écrites noir sur blanc pour chaque exercice.</div>
+    <div class="kicker">6 séances par semaine</div>
+    <h1>30 <em>MIN</em></h1>
+    <div class="sub">Perdre du gras en gardant le muscle.</div>
     <nav id="tabs">
       <button data-tab="sem" aria-selected="true">Semaine</button>
       <button data-tab="ventre" aria-selected="false">Ventre</button>
@@ -234,9 +234,13 @@ boxe_guide:{c:"boxe",n:"Séance de boxe guidée",v:"T2UotoEj0hs",vt:"Entraîneme
  how:["Séance filmée de 18 minutes, chronomètre inclus : tu lances et tu suis.","Alternative au format libre les jours où tu n'as pas envie de réfléchir."]},
 
 /* ---------- cardio ---------- */
-tapis:{c:"cardio",n:"Tapis ou elliptique",v:"Q69R32Pr_Do",vt:"Guidage 30/30 — fractionné en musique",vk:"guide",
- how:["Allure régulière : tu dois pouvoir tenir une conversation. Essoufflé = trop rapide.","Sur tapis, préfère l'inclinaison (6 à 8 %) à la vitesse : moins de choc pour les genoux.","Si tu t'ennuies, lance la vidéo et alterne 1 minute rapide / 1 minute lente."]},
-
+ellipt:{c:"cardio",n:"Elliptique",v:"Q69R32Pr_Do",vt:"Guidage 30/30 — chrono en musique",vk:"guide",
+ how:["Le seul appareil totalement silencieux que tu possèdes : parfait à 7 h du matin.","Les 3 premières minutes en douceur : elles remplacent l'échauffement.","Ensuite, allure régulière — tu dois pouvoir tenir une conversation.","Si tu t'ennuies, lance la vidéo et alterne 1 minute vive / 1 minute lente."]},
+tabata:{c:"cardio",n:"Tabata silencieux",v:"aY0Fe_1b9rM",vt:"10 min cardio Tabata sans matériel",vk:"multi",
+ vh:"La vidéo donne le format et le rythme, mais elle contient des sauts (jumping jacks, burpees) qui font du bruit. Remplace-les par les quatre mouvements silencieux listés ci-dessous.",
+ how:["Format : 20 secondes à fond, 10 secondes de repos, 8 fois de suite. Un bloc dure 4 minutes.","Les 4 mouvements silencieux à alterner : squat au poids du corps, pompes, fentes alternées, montées de genoux en planche (pieds qui glissent, jamais sautés).","Deux tours de chaque : squat, pompes, fentes, planche, puis on recommence.","Vingt secondes à fond veut dire à fond. C'est court, c'est fait pour."]},
+tapis:{c:"cardio",n:"Tapis de course",v:"Q69R32Pr_Do",vt:"Guidage 30/30 — chrono en musique",vk:"guide",
+ how:["Réservé au week-end : trop bruyant pour une séance à 7 h du matin.","Préfère l'inclinaison (6 à 8 %) à la vitesse : moins de choc pour les genoux.","Allure régulière, tu dois pouvoir parler."]},
 /* ---------- étirements ---------- */
 etire_post:{c:"etire",n:"Étirements post-séance",v:"_KmA3yHG7dM",vt:"Étirements post-séance — 10 minutes",vk:"guide",
  how:["Séance filmée : tu suis en direct, aucun matériel.","Version courte : fais les 4 premières minutes."]},
@@ -251,99 +255,107 @@ etire_haut:{c:"etire",n:"Étirements haut du corps",v:"Gf8jkVlqvbI",vt:"Étireme
    repos et durée. Rien n'est laissé à l'interprétation.
    ========================================================= */
 const S=[
-{id:"lun",j:"Lundi",t:"Haut du corps & bras",sig:"var(--signal)",f:"Force",dur:"30 min",
+{id:"lun",j:"Lundi",t:"Haut du corps & bras",sig:"var(--signal)",f:"Force",
  intro:"Charges de départ indiquées pour chaque exercice. Quand tu réussis toutes tes séries proprement, tu montes de 2 kg la fois suivante.",
  b:[
- ["Échauffement","3 min","",[["ech","Les 3 premières minutes de la vidéo"]]],
- ["Bloc A — 3 tours","8 min","Enchaîne les deux exercices sans pause, puis 45 s de repos avant le tour suivant.",[
-   ["devcouche","3 séries × 10 répétitions · 10 kg dans chaque main · descente en 3 s"],
-   ["rowing","3 séries × 12 répétitions par bras · 14 kg"]]],
- ["Bloc B — 3 tours","6 min","Les deux à la suite, puis 40 s de repos.",[
-   ["trx_pompe","3 séries × 12 répétitions · poids du corps · règle la difficulté avec l\'inclinaison"],
-   ["trx_row","3 séries × 12 répétitions · poids du corps"]]],
- ["Bras — 3 tours","6 min","Les deux à la suite, puis 40 s de repos.",[
-   ["curl","3 séries × 12 répétitions · 10 kg dans chaque main · descente en 3 s"],
-   ["dips","3 séries × 12 répétitions · poids du corps · jambes pliées"]]],
- ["Abdos","5 min","",[
-   ["roue","3 séries × 10 répétitions · à genoux · 40 s de repos"],
-   ["gainlat","2 séries × 30 s de chaque côté"]]],
- ["Étirements","2 min","",[["etire_haut","Les 2 premières minutes"]]]]},
+ ["Échauffement","",[["ech","Vidéo guidée · 2 min",120],["corde","2 × 1 min · 30 s de repos entre les deux",150]]],
+ ["Bloc A — 3 tours","Les deux à la suite sans pause, puis 45 s de repos avant le tour suivant.",[
+   ["devcouche","3 séries × 10 répétitions · 10 kg dans chaque main · descente en 3 s",165],
+   ["rowing","3 séries × 10 répétitions par bras · 14 kg",315]]],
+ ["Bloc B — 3 tours","Les deux à la suite, puis 40 s de repos.",[
+   ["trx_pompe","3 séries × 12 répétitions · poids du corps",135],
+   ["trx_row","3 séries × 12 répétitions · poids du corps",225]]],
+ ["Bras — 2 tours","Les deux à la suite, puis 40 s de repos.",[
+   ["curl","2 séries × 12 répétitions · 10 kg dans chaque main · descente en 3 s",110],
+   ["dips","2 séries × 12 répétitions · poids du corps",150]]],
+ ["Abdos","",[
+   ["roue","3 séries × 10 répétitions · à genoux · 35 s de repos",195],
+   ["gainlat","1 série × 30 s de chaque côté",80]]],
+ ["Étirements","",[["etire_haut","Les 2 premières minutes",120]]]]},
 
-{id:"mar",j:"Mardi",t:"Sac de frappe & abdos",sig:"var(--cool)",f:"Cardio",dur:"30 min",
- intro:"Format simple : 8 fois une minute de frappe, avec 30 secondes de repos entre chaque. Soit 12 minutes. Tu peux mélanger poings et coups de pied. Bande-toi les poignets avant de commencer.",
+{id:"mar",j:"Mardi",t:"Cardio silencieux & abdos",sig:"var(--cool)",f:"Cardio",
+ intro:"Aucun bruit : elliptique et travail au sol. Les 3 premières minutes d'elliptique servent d'échauffement, tu enchaînes directement.",
  b:[
- ["Échauffement","4 min","",[["ech","Les 3 premières minutes"],["corde","1 × 1 min"]]],
- ["Sac de frappe","12 min","8 fois de suite : 1 minute de frappe, puis 30 secondes de repos. Rounds impairs en frappes rapides et légères, rounds pairs en frappes lentes et puissantes.",[
-   ["boxe_base","À regarder une fois, avant la première séance"],
-   ["boxe_ench","Choisis 1 enchaînement de poings et garde-le toute la séance"],
-   ["boxe_pied","Ajoute des coups de pied sur 2 ou 3 rounds, pas plus au début"],
-   ["boxe_guide","Ou lance cette séance guidée et suis-la à la place"]]],
- ["Abdos","12 min","",[
-   ["abdo10","Séance guidée · 10 min · tu suis la vidéo"],
-   ["gainlat","2 séries × 40 s de chaque côté"]]],
- ["Étirements","2 min","",[["etire_haut","Épaules, pectoraux et hanches"]]]]},
+ ["Cardio","Corde d'abord, elliptique ensuite. Les 3 premières minutes en douceur servent d'échauffement.",[
+   ["corde","4 × 1 min · 30 s de repos entre les séries",360],
+   ["ellipt","6 min en continu · allure modérée",360]]],
+ ["Tabata","20 secondes à fond, 10 secondes de repos, 8 fois. Squat, pompes, fentes, planche — deux tours de chaque.",[
+   ["tabata","1 bloc de 4 min · poids du corps · sans saut",240]]],
+ ["Abdos","",[
+   ["abdo10","Séance guidée · 10 min · tu suis la vidéo",600],
+   ["gainlat","1 série × 40 s de chaque côté",100]]],
+ ["Étirements","",[["etire_post","Les 2 premières minutes",120]]]]},
 
-{id:"mer",j:"Mercredi",t:"Bas du corps",sig:"var(--signal)",f:"Force",dur:"30 min",
- intro:"Les jambes sont la plus grosse masse musculaire du corps : c\'est la séance qui protège le mieux ton métabolisme pendant la perte de poids.",
+{id:"mer",j:"Mercredi",t:"Bas du corps",sig:"var(--signal)",f:"Force",
+ intro:"Les jambes sont la plus grosse masse musculaire du corps : c'est la séance qui protège le mieux ton métabolisme pendant la perte de poids.",
  b:[
- ["Échauffement","3 min","",[["ech","Les 3 premières minutes de la vidéo"]]],
- ["Bloc A — 4 tours","9 min","Les deux à la suite, puis 45 s de repos.",[
-   ["goblet","4 séries × 12 répétitions · 1 haltère de 14 kg tenu à deux mains · 2 s à la descente"],
-   ["rdl","4 séries × 12 répétitions · 12 kg dans chaque main"]]],
- ["Bloc B — 3 tours","7 min","Les deux à la suite, puis 45 s de repos.",[
-   ["bulgare","3 séries × 10 répétitions par jambe · 8 kg dans chaque main"],
-   ["hipthrust","3 séries × 15 répétitions · 1 haltère de 14 kg sur les hanches"]]],
- ["Mollets","3 min","",[["mollets","2 séries × 20 répétitions · 14 kg dans chaque main · 30 s de repos"]]],
- ["Abdos","6 min","",[
-   ["deadbug","3 séries × 10 répétitions de chaque côté · 30 s de repos"],
-   ["planche","3 séries × 45 s · 30 s de repos"]]],
- ["Étirements","2 min","",[["etire_bas","Les 2 premières minutes"]]]]},
+ ["Échauffement","",[["ech","Vidéo guidée · 2 min",120],["corde","2 × 1 min · 30 s de repos entre les deux",150]]],
+ ["Bloc A — 3 tours","Les deux à la suite, puis 45 s de repos.",[
+   ["goblet","3 séries × 12 répétitions · 1 haltère de 14 kg à deux mains · 2 s à la descente",180],
+   ["rdl","3 séries × 12 répétitions · 12 kg dans chaque main",270]]],
+ ["Bloc B — 3 tours","Les deux à la suite, puis 45 s de repos.",[
+   ["bulgare","3 séries × 10 répétitions par jambe · 8 kg dans chaque main",255],
+   ["hipthrust","3 séries × 15 répétitions · 1 haltère de 14 kg sur les hanches",270]]],
+ ["Mollets","",[["mollets","2 séries × 20 répétitions · 14 kg dans chaque main · 20 s de repos",130]]],
+ ["Abdos","",[
+   ["deadbug","2 séries × 10 répétitions de chaque côté",150],
+   ["planche","2 séries × 45 s",150]]],
+ ["Étirements","",[["etire_bas","Les 2 premières minutes",120]]]]},
 
-{id:"jeu",j:"Jeudi",t:"Cardio, bras & abdos",sig:"var(--cool)",f:"Récupération active",dur:"30 min",
- intro:"Séance facile côté jambes : le cardio te sert d\'échauffement, on enchaîne directement. Elle ajoute de la dépense sans ajouter de fatigue.",
+{id:"jeu",j:"Jeudi",t:"Cardio, bras & abdos",sig:"var(--cool)",f:"Récupération active",
+ intro:"Séance silencieuse et facile côté jambes. Le cardio te sert d'échauffement, on enchaîne directement sur les bras.",
  b:[
- ["Cardio","12 min","Tapis ou elliptique, allure régulière pendant 12 minutes sans arrêt. Démarre doucement les 3 premières minutes, ça remplace l\'échauffement. Le test : tu dois pouvoir parler.",[
-   ["tapis","12 min en continu · allure modérée"]]],
- ["Bras — 3 tours","7 min","Les deux à la suite, puis 40 s de repos.",[
-   ["triceps","3 séries × 12 répétitions · 1 haltère de 10 kg à deux mains · charge légère"],
-   ["curl","3 séries × 12 répétitions · 10 kg dans chaque main"]]],
- ["Abdos","9 min","",[["abdo8","Séance guidée · 8 min · tu suis la vidéo"],["roue","1 série × 12 répétitions pour finir"]]],
- ["Étirements","2 min","",[["etire_post","Les 2 premières minutes"]]]]},
+ ["Cardio","Corde puis elliptique, 12 minutes en tout. Le test : tu dois pouvoir parler.",[
+   ["corde","3 × 1 min · 30 s de repos entre les séries",270],
+   ["ellipt","7 min 30 en continu · allure modérée",450]]],
+ ["Bras — 3 tours","Les deux à la suite, puis 40 s de repos.",[
+   ["triceps","3 séries × 12 répétitions · 1 haltère de 10 kg à deux mains",240],
+   ["curl","3 séries × 12 répétitions · 10 kg dans chaque main",165]]],
+ ["Abdos","",[["abdo8","Séance guidée · 8 min · tu suis la vidéo",480]]],
+ ["Étirements","",[["etire_post","Les 2 premières minutes",120]]]]},
 
-{id:"ven",j:"Vendredi",t:"Circuit complet",sig:"var(--gold)",f:"Force + cardio",dur:"30 min",
- intro:"Un seul bloc sans temps mort : la séance qui dépense le plus par minute, et la plus dure mentalement. Si tu dois en sauter une dans la semaine, choisis celle-ci — jamais lundi ni mercredi.",
+{id:"ven",j:"Vendredi",t:"Circuit complet",sig:"var(--gold)",f:"Force + cardio",
+ intro:"Un seul bloc sans temps mort, et sans bruit : la séance qui dépense le plus par minute. Si tu dois en sauter une dans la semaine, choisis celle-ci — jamais lundi ni mercredi.",
  b:[
- ["Échauffement","3 min","",[["ech","Les 3 premières minutes de la vidéo"]]],
- ["Circuit — 3 tours","17 min","Les 5 exercices à la suite : 40 secondes de travail, 20 secondes de repos pour chacun. Un tour dure 5 minutes. 1 minute de pause entre les tours.",[
-   ["kb_swing","40 s · kettlebell de 8 kg"],
-   ["trx_pompe","40 s · poids du corps"],
-   ["stepup","40 s en alternant les jambes · 8 kg dans chaque main"],
-   ["trx_row","40 s · poids du corps"],
-   ["corde","40 s"]]],
- ["Abdos","8 min","",[
-   ["roue","3 séries × 12 répétitions · à genoux · 40 s de repos"],
-   ["deadbug","2 séries × 12 répétitions de chaque côté"],
-   ["gainlat","2 séries × 40 s de chaque côté"]]],
- ["Étirements","2 min","",[["etire_post","Les 2 premières minutes"]]]]},
+ ["Échauffement","",[["ech","Vidéo guidée",180]]],
+ ["Circuit — 3 tours","Les 5 exercices à la suite : 40 secondes de travail, 20 secondes de repos. Un tour dure 5 minutes, puis 1 minute de pause.",[
+   ["kb_swing","40 s · kettlebell de 8 kg",180],
+   ["trx_pompe","40 s · poids du corps",180],
+   ["stepup","40 s en alternant les jambes · 8 kg dans chaque main",180],
+   ["trx_row","40 s · poids du corps",180],
+   ["corde","40 s",300]]],
+ ["Abdos","",[
+   ["roue","3 séries × 12 répétitions · à genoux",195],
+   ["deadbug","2 séries × 12 répétitions de chaque côté",150],
+   ["gainlat","1 série × 40 s de chaque côté",100]]],
+ ["Étirements","",[["etire_post","Les 2 premières minutes",120]]]]},
 
-{id:"we",j:"Samedi ou dimanche",t:"Séance longue",sig:"var(--line)",f:"Complète",dur:"60 min",
- intro:"Le seul créneau où tu as du temps. On en profite pour un vrai échauffement, plus de séries, et un bloc cardio long qui pèse lourd dans la semaine.",
+{id:"we",j:"Samedi ou dimanche",t:"Séance longue & sac de frappe",sig:"var(--line)",f:"Complète",
+ intro:"Le seul créneau où le bruit ne pose pas de problème : c'est ici que le sac de frappe et la corde à sauter trouvent leur place. Plus de séries, un vrai échauffement, et le bloc le plus complet de la semaine.",
  b:[
- ["Échauffement","6 min","",[["mobilite","Les 5 premières minutes"],["corde","1 × 1 min"]]],
- ["Force — 3 tours","24 min","Les 5 exercices à la suite, puis 90 s de repos avant le tour suivant.",[
-   ["goblet","3 séries × 12 répétitions · 14 kg"],
-   ["devcouche","3 séries × 12 répétitions · 10 kg dans chaque main"],
-   ["rdl","3 séries × 12 répétitions · 12 kg dans chaque main"],
-   ["trx_row","3 séries × 12 répétitions · poids du corps"],
-   ["bulgare","3 séries × 10 répétitions par jambe · 8 kg dans chaque main"]]],
- ["Bras & épaules — 3 tours","6 min","Les deux à la suite, puis 40 s de repos.",[
-   ["devmilit","3 séries × 12 répétitions · 8 kg dans chaque main"],
-   ["dips","3 séries × 12 répétitions · poids du corps"]]],
- ["Cardio","8 min","Au choix : tapis, elliptique, ou 5 fois 1 minute de sac avec 30 s de repos.",[
-   ["tapis","8 min en continu · allure modérée"]]],
- ["Abdos","10 min","",[["abdo8b","Séance guidée · 8 min"],["gainlat","2 séries × 45 s de chaque côté"]]],
- ["Étirements","6 min","",[["etire_bas","Les 6 premières minutes"]]]]}
+ ["Échauffement","",[["mobilite","Les 5 premières minutes",300],["corde","2 × 1 min",180],["tapis","Ou 3 min de tapis en remplacement de la corde",0]]],
+ ["Force — 3 tours","Les 5 exercices à la suite, puis 90 s de repos avant le tour suivant.",[
+   ["goblet","3 séries × 12 répétitions · 14 kg",165],
+   ["devcouche","3 séries × 12 répétitions · 10 kg dans chaque main",150],
+   ["rdl","3 séries × 12 répétitions · 12 kg dans chaque main",165],
+   ["trx_row","3 séries × 12 répétitions · poids du corps",135],
+   ["bulgare","3 séries × 10 répétitions par jambe · 8 kg dans chaque main",480]]],
+ ["Sac de frappe","8 fois de suite : 1 minute de frappe, puis 30 secondes de repos. Rounds impairs en frappes rapides et légères, rounds pairs en frappes lentes et puissantes.",[
+   ["boxe_base","À regarder une fois, avant la première séance",0],
+   ["boxe_ench","Choisis 1 enchaînement de poings et garde-le toute la séance",720],
+   ["boxe_pied","Ajoute des coups de pied sur 2 ou 3 rounds, pas plus au début",0],
+   ["boxe_guide","Ou lance cette séance guidée et suis-la à la place",0]]],
+ ["Bras & épaules — 3 tours","Les deux à la suite, puis 40 s de repos.",[
+   ["devmilit","3 séries × 12 répétitions · 8 kg dans chaque main",150],
+   ["dips","3 séries × 12 répétitions · poids du corps",225]]],
+ ["Abdos","",[["abdo8b","Séance guidée · 8 min",480]]],
+ ["Étirements","",[["etire_bas","Les 6 premières minutes",360]]]]}
 ];
+
+/* Durée réelle : somme des temps de chaque ligne, repos compris. */
+function secBloc(bl){return bl[2].reduce((a,x)=>a+(x[2]||0),0);}
+function secSeance(s){return s.b.reduce((a,bl)=>a+secBloc(bl),0);}
+function fmt(sec){const m=Math.floor(sec/60),r=sec%60;return r?m+' min '+String(r).padStart(2,'0'):m+' min';}
 
 /* ================= STOCKAGE ================= */
 const KEY='prog30_v2';
@@ -377,9 +389,10 @@ function renderSem(){
     h+='<button class="day" data-id="'+s.id+'" style="--sig:'+s.sig+'">'
      +'<div class="dn">'+esc(s.j.slice(0,3)).toUpperCase()+'</div>'
      +'<div class="dt"><strong>'+esc(s.t)+'</strong><span>'+esc(s.f)+'</span></div>'
-     +'<div class="dd">'+esc(s.dur)+'</div></button>';
+     +'<div class="dd">'+fmt(secSeance(s))+'</div></button>';
   });
-  h+='<h2>Comment lire une séance</h2><div class="card"><ul>'
+  h+='<h2>Le bruit</h2><div class="card"><p>Seul le <b>tapis de course</b> est écarté des séances de semaine : il résonne dans toute la maison. Il revient le samedi, en option.</p><p style="font-size:14px;color:var(--slate)">La corde à sauter reste au programme — au garage. Et le tabata du mardi remplace le tapis : 20 secondes à fond, 10 secondes de repos, huit fois. Squat, pompes, fentes et planche, aucun matériel.</p></div>'
+   +'<h2>Comment lire une séance</h2><div class="card"><ul>'
    +'<li>Chaque ligne indique <b>le nombre de séries, de répétitions, la charge et le repos</b>. Il n\'y a rien à deviner.</li>'
    +'<li>Sous chaque exercice, des étapes numérotées décrivent le mouvement. Elles suffisent : la vidéo sert à vérifier, pas à comprendre.</li>'
    +'<li>Une étiquette dit à quoi t\'attendre en cliquant : <b>vidéo guidée</b> (tu suis en direct), <b>démo</b> (un seul exercice), ou <b>plusieurs exercices</b> — et dans ce dernier cas, une phrase te dit exactement lequel prendre.</li>'
@@ -397,13 +410,13 @@ function showSeance(id){
   const s=S.find(x=>x.id===id);if(!s)return;
   let h='<button class="back" id="btnBack">← La semaine</button>';
   h+='<div class="s-kick">'+esc(s.j)+'</div><div class="s-title">'+esc(s.t)+'</div>'
-   +'<div class="chips"><span class="chip">'+esc(s.f)+'</span><span class="chip">'+esc(s.dur)+'</span></div>';
+   +'<div class="chips"><span class="chip">'+esc(s.f)+'</span><span class="chip">'+fmt(secSeance(s))+'</span></div>';
   h+='<p class="lede" style="margin-top:16px">'+esc(s.intro)+'</p>';
   let i=0;
   s.b.forEach(bl=>{
-    h+='<div class="bloc"><div class="bloc-h"><h4>'+esc(bl[0])+'</h4><span>'+esc(bl[1])+'</span></div>';
-    if(bl[2])h+='<p class="bloc-note">'+esc(bl[2])+'</p>';
-    bl[3].forEach(x=>{
+    h+='<div class="bloc"><div class="bloc-h"><h4>'+esc(bl[0])+'</h4><span>'+fmt(secBloc(bl))+'</span></div>';
+    if(bl[1])h+='<p class="bloc-note">'+esc(bl[1])+'</p>';
+    bl[2].forEach(x=>{
       const e=EX[x[0]];if(!e)return;
       const k=id+'_'+(i++),on=!!state.chk[k];
       h+='<div class="ex"><button class="chk" aria-pressed="'+on+'" data-k="'+k+'" aria-label="Fait">✓</button>'
