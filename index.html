@@ -1,668 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F1319">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="30 MIN">
+<meta name="apple-mobile-web-app-title" content="20 MIN">
 <meta name="robots" content="noindex, nofollow">
-<title>30 MIN — Programme</title>
+<title>20 MIN — Calisthénie & HIIT</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-
 <style>
-:root{
-  --ink:#0F1319; --panel:#161B23; --panel2:#1E2530;
-  --line:#E9ECF0; --slate:#8A94A3; --signal:#FF6B4A;
-  --cool:#5BC8C0; --gold:#E4B44C; --r:5px;
-}
+:root{--ink:#0F1319;--panel:#171D26;--panel2:#202835;--line:#EDF0F4;--slate:#94A0B0;--signal:#FF6B4A;--cool:#5BC8C0;--gold:#E4B44C;--r:10px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--ink);color:var(--line);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.55;padding-bottom:60px}
-.wrap{max-width:820px;margin:0 auto;padding:0 18px}
-header{border-bottom:1px solid rgba(138,148,163,.2);padding:max(22px,env(safe-area-inset-top)) 0 0}
-.kicker{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--slate)}
-h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,12vw,72px);line-height:.92;letter-spacing:-.01em;margin:8px 0 4px}
-h1 em{font-style:italic;color:var(--signal)}
-.sub{color:var(--slate);font-size:14.5px;margin-bottom:18px;max-width:52ch}
-nav{display:flex;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--slate);font-family:'Archivo',sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;padding:13px 13px;cursor:pointer;white-space:nowrap;transition:color .2s}
-nav button:hover{color:var(--line)}
-nav button[aria-selected="true"]{color:var(--line);border-bottom-color:var(--signal)}
-main{padding:28px 0 40px}
-.hide{display:none!important}
-
-h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:31px;line-height:1.1;margin:36px 0 6px}
-h2:first-child{margin-top:0}
-h3{font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin:26px 0 10px}
-p{margin-bottom:12px;color:#D3D8E0}
-.lede{color:var(--slate);font-size:15px;margin-bottom:22px;max-width:60ch}
-.card{background:var(--panel);border:1px solid rgba(138,148,163,.14);border-radius:var(--r);padding:17px 17px 5px;margin-bottom:14px}
-ul{margin:0 0 14px 18px}
-li{margin-bottom:8px;color:#D3D8E0}
-b{color:var(--line)}
-.note{border-left:2px solid var(--signal);padding:10px 0 1px 15px;color:var(--slate);font-size:14px;margin:18px 0}
-
-.day{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid rgba(138,148,163,.14);border-left:3px solid var(--sig,var(--slate));border-radius:var(--r);padding:15px 16px;margin-bottom:9px;cursor:pointer;transition:background .15s,transform .15s;width:100%;text-align:left;font-family:inherit;color:inherit}
-.day:hover{background:var(--panel2);transform:translateX(2px)}
-.day .dn{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);width:38px;flex:0 0 auto}
-.day .dt{flex:1;min-width:0}
-.day .dt strong{display:block;font-size:16.5px;font-weight:600;line-height:1.25}
-.day .dt span{font-size:13px;color:var(--slate)}
-.day .dd{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--sig,var(--slate));flex:0 0 auto}
-
-.gridwrap{overflow-x:auto;padding-bottom:6px}
-.wk{display:grid;grid-template-columns:52px repeat(6,1fr);gap:5px;min-width:330px;margin-bottom:5px;align-items:center}
-.wk .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--slate)}
-.dot{aspect-ratio:1;border:1px solid rgba(138,148,163,.3);border-radius:3px;background:none;cursor:pointer;padding:0;transition:all .14s}
-.dot[aria-pressed="true"]{background:var(--signal);border-color:var(--signal)}
-.wk.head div{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--slate);text-align:center}
-
-.back{background:none;border:1px solid rgba(138,148,163,.28);color:var(--slate);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;padding:7px 12px;cursor:pointer;border-radius:var(--r);margin-bottom:20px}
-.back:hover{color:var(--line);border-color:var(--line)}
-.s-kick{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--signal)}
-.s-title{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(30px,8vw,46px);line-height:1;margin:6px 0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);border:1px solid rgba(138,148,163,.28);padding:3px 9px;border-radius:99px}
-.bloc{margin-top:28px}
-.bloc-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(138,148,163,.18);padding-bottom:6px;gap:10px}
-.bloc-h h4{font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
-.bloc-h span{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--slate);white-space:nowrap}
-.bloc-note{font-size:13.5px;color:var(--slate);margin:9px 0 0}
-
-.ex{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid rgba(138,148,163,.09)}
-.ex:last-child{border-bottom:0}
-.chk{flex:0 0 auto;width:24px;height:24px;margin-top:2px;border:1.5px solid rgba(138,148,163,.4);background:none;border-radius:4px;cursor:pointer;color:transparent;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .15s}
-.chk[aria-pressed="true"]{background:var(--cool);border-color:var(--cool);color:var(--ink)}
-.ex-b{flex:1;min-width:0}
-.ex-n{font-weight:600;font-size:16.5px;line-height:1.3}
-.ex-p{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--gold);margin-top:4px;line-height:1.5}
-.kg{display:inline-block;background:rgba(228,180,76,.14);color:var(--gold);border-radius:3px;padding:1px 6px;margin-right:5px}
-.how{margin:10px 0 0;padding:0;list-style:none;counter-reset:hs}
-.how li{position:relative;padding-left:22px;margin-bottom:5px;font-size:13.5px;color:#C3CAD4;line-height:1.45}
-.how li::before{counter-increment:hs;content:counter(hs);position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:50%;background:rgba(138,148,163,.18);color:var(--slate);font-family:'JetBrains Mono',monospace;font-size:9px;display:flex;align-items:center;justify-content:center}
-.vwrap{margin-top:11px}
-.vk{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;padding:2px 7px;border-radius:3px;margin-bottom:5px}
-.vk.guide{background:rgba(91,200,192,.16);color:var(--cool)}
-.vk.dedie{background:rgba(255,107,74,.14);color:var(--signal)}
-.vk.multi{background:rgba(228,180,76,.16);color:var(--gold)}
-.vh{font-size:13px;color:var(--gold);margin-bottom:6px;line-height:1.45}
-.vid{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--signal);text-decoration:none;border:1px solid rgba(255,107,74,.35);padding:5px 11px;border-radius:99px;line-height:1.3}
-.vid:hover{background:rgba(255,107,74,.12)}
-
-button.primary{background:var(--signal);border:0;color:#12161B;font-family:'Archivo',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:13px 22px;border-radius:var(--r);cursor:pointer}
-button.ghost,label.ghost{background:none;border:1px solid rgba(138,148,163,.35);color:var(--line);font-family:'Archivo',sans-serif;font-weight:600;font-size:12.5px;text-transform:uppercase;padding:12px 16px;border-radius:var(--r);cursor:pointer;display:inline-block}
-.dbtns{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:10px}
-.dmsg{font-size:13.5px;color:var(--cool);min-height:21px;margin-bottom:6px}
-.dmsg.err{color:var(--signal)}
-textarea{width:100%;background:var(--panel);border:1px solid rgba(138,148,163,.25);color:var(--line);font-family:'Archivo',sans-serif;font-size:15px;padding:11px;border-radius:var(--r);resize:vertical;min-height:74px;margin-top:8px}
-textarea:focus,input:focus{outline:2px solid var(--signal);outline-offset:1px}
-label.fl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);text-align:left;padding:8px 5px;border-bottom:1px solid rgba(138,148,163,.28);font-weight:400}
-td{padding:7px 5px;border-bottom:1px solid rgba(138,148,163,.09)}
-td:first-child{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--slate)}
-input[type=text]{width:100%;max-width:88px;background:var(--panel);border:1px solid rgba(138,148,163,.25);color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:14px;padding:6px 8px;border-radius:var(--r)}
-#search{width:100%;background:var(--panel);border:1px solid rgba(138,148,163,.25);color:var(--line);font-size:16px;padding:12px 14px;border-radius:var(--r);margin-bottom:18px;font-family:'Archivo',sans-serif}
-.lib-cat{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);margin:24px 0 6px;border-bottom:1px solid rgba(255,107,74,.22);padding-bottom:4px}
-.lib-i{padding:13px 0;border-bottom:1px solid rgba(138,148,163,.09)}
-footer{border-top:1px solid rgba(138,148,163,.16);padding:18px 0 max(30px,env(safe-area-inset-bottom));color:var(--slate);font-size:12.5px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{background:var(--ink);color:var(--line);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{padding:max(20px,env(safe-area-inset-top)) 0 6px}
+h1{font-size:34px;line-height:1;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--signal)}
+h2{font-size:24px;line-height:1.2;margin:22px 0 8px}
+h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:24px 0 8px}
+.mut{color:var(--slate);font-size:14px}
+.card{background:var(--panel);border-radius:var(--r);padding:16px;margin-top:12px}
+button,input,label.btn{font:inherit;color:inherit}
+button,label.btn{cursor:pointer}
+.btn{display:inline-block;background:var(--panel2);border:0;border-radius:var(--r);padding:12px 16px;font-weight:600}
+.btn.main{background:var(--signal);color:#14181F;width:100%;padding:17px;font-size:17px;font-weight:800;margin-top:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.week button{background:var(--panel);border:2px solid transparent;border-radius:var(--r);padding:9px 0;font-size:12px;color:var(--slate)}
+.week button b{display:block;font-size:17px;color:var(--line)}
+.week button.sel{border-color:var(--signal)}
+.week button.done{background:var(--cool);color:var(--ink)}
+.week button.done b{color:var(--ink)}
+.bloc-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ex{background:var(--panel);border-radius:var(--r);padding:13px 14px;margin-bottom:8px}
+.ex summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.ex summary::-webkit-details-marker{display:none}
+.ex summary span{color:var(--slate);font-weight:400;font-size:13px;white-space:nowrap}
+.ex .v{color:var(--gold);font-size:14px;margin-top:4px}
+.ex p{font-size:14px;color:#C8CFD9;margin-top:9px}
+.lv{display:flex;gap:6px;margin-top:10px}
+.lv button{flex:1;background:var(--panel2);border:0;border-radius:6px;padding:7px;font-size:13px;color:var(--slate)}
+.lv button[aria-pressed="true"]{background:var(--gold);color:var(--ink);font-weight:700}
+a{color:var(--signal)}
+ul{margin:4px 0 0 18px}
+li{margin-bottom:7px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#141922;border-top:1px solid #252D3A;display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav button{flex:1;background:none;border:0;padding:17px 4px;font-size:13px;font-weight:700;color:var(--slate)}
+nav button[aria-current="page"]{color:var(--signal)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields label{font-size:13px;color:var(--slate)}
+input[type=number]{width:100%;background:var(--panel2);border:1px solid #303A4A;border-radius:8px;padding:11px;font-size:18px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:7px 2px;border-bottom:1px solid #252D3A}
+th{color:var(--slate);font-weight:500}
+svg{width:100%;height:auto;display:block;margin-top:10px}
+#player{position:fixed;inset:0;background:var(--ink);z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:max(16px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));overflow:auto}
+#player[hidden]{display:none}
+#player.work{background:#2A1712}
+#player.rest{background:#0E2422}
+#pPhase{font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+#pName{font-size:clamp(26px,8vw,40px);line-height:1.15;font-weight:800}
+#pVar{color:var(--slate);margin-top:6px}
+#pTime{font-size:clamp(96px,36vw,180px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#pBar{width:100%;max-width:520px;height:7px;background:#283040;border-radius:9px;overflow:hidden}
+#pBar i{display:block;height:100%;width:0;background:var(--signal)}
+.ctrl[hidden],.ctrl .btn[hidden]{display:none}
+.ctrl{display:flex;gap:10px;width:100%;max-width:520px}
+.ctrl .btn{flex:1;padding:18px 6px}
 </style>
+</head>
+<body>
 
-<header>
-  <div class="wrap">
-    <div class="kicker">6 séances par semaine</div>
-    <h1>30 <em>MIN</em></h1>
-    <div class="sub">Perdre du gras en gardant le muscle.</div>
-    <nav id="tabs">
-      <button data-tab="sem" aria-selected="true">Semaine</button>
-      <button data-tab="ventre" aria-selected="false">Ventre</button>
-      <button data-tab="suivi" aria-selected="false">Suivi</button>
-      <button data-tab="nut" aria-selected="false">Assiette</button>
-      <button data-tab="prog" aria-selected="false">Charges</button>
-      <button data-tab="meth" aria-selected="false">Méthode</button>
-      <button data-tab="lib" aria-selected="false">Vidéos</button>
-    </nav>
-  </div>
+<header class="wrap">
+  <h1>20 <em>MIN</em></h1>
+  <p class="mut">Calisthénie & HIIT · objectif 86 kg, plus tonique, moins de ventre</p>
 </header>
+<main class="wrap" id="view"></main>
 
-<main class="wrap">
-  <section id="sem"></section>
-  <section id="seance" class="hide"></section>
-  <section id="ventre" class="hide"></section>
-  <section id="suivi" class="hide"></section>
-  <section id="nut" class="hide"></section>
-  <section id="prog" class="hide"></section>
-  <section id="meth" class="hide"></section>
-  <section id="lib" class="hide"></section>
-</main>
+<nav>
+  <button data-tab="jour">Séance</button>
+  <button data-tab="suivi">Suivi</button>
+  <button data-tab="assiette">Assiette</button>
+</nav>
 
-<footer class="wrap">
-  Matériel utilisé : tapis, elliptique, corde, sangles, sac de frappe, kettlebell 8 kg, haltères 8 à 14 kg, banc, roue abdominale. Rien d'autre.
-  À 49 ans, un avis médical avant de démarrer est une précaution raisonnable.
-</footer>
+<div id="player" hidden role="dialog" aria-label="Minuteur de séance">
+  <div><div id="pPhase"></div><div class="mut" id="pCount"></div></div>
+  <div><div id="pName"></div><div id="pVar"></div></div>
+  <div id="pTime" aria-live="off"></div>
+  <div class="mut" id="pNext"></div>
+  <div id="pBar"><i></i></div>
+  <div class="ctrl" id="pReps">
+    <button class="btn" data-n="5">− 5</button>
+    <button class="btn" data-n="10">− 10</button>
+    <button class="btn" id="pBreak">Pause 30 s</button>
+  </div>
+  <div class="ctrl">
+    <button class="btn" id="pPrev">◀ Retour</button>
+    <button class="btn" id="pPause">Pause</button>
+    <button class="btn" id="pSkip">Passer ▶</button>
+  </div>
+  <button class="btn" id="pQuit">Quitter la séance</button>
+</div>
 
 <script>
-/* =========================================================
-   vk : type de vidéo
-     guide = séance filmée, tu lances et tu suis
-     dedie = démonstration d'un seul exercice
-     multi = la vidéo en montre plusieurs → vh dit lequel prendre
-   ========================================================= */
-const CAT={ech:"Échauffement",haut:"Haut du corps",bras:"Biceps & triceps",bas:"Bas du corps",abdo:"Abdominaux & gainage",kb:"Kettlebell",boxe:"Boxe",cardio:"Cardio",etire:"Étirements"};
-
+/* ---------- Exercices : n = nom, how = consigne, yt = vidéo (sinon recherche) ---------- */
 const EX={
-/* ---------- échauffement ---------- */
-ech:{c:"ech",n:"Échauffement guidé",v:"DMp7NhYfsnM",vt:"Échauffement rapide et efficace (5 min)",vk:"guide",
- how:["Lance la vidéo et suis-la du début à la fin.","Le matin, tes tissus sont froids : ne raccourcis jamais ce bloc.","Si tu manques de temps, coupe ailleurs, pas ici."]},
-mobilite:{c:"ech",n:"Mobilité complète",v:"KJdowM4eV2Y",vt:"10 minutes pour améliorer ta mobilité",vk:"guide",
- how:["Séance filmée : tu suis en direct.","Utilisée le jeudi et le week-end, quand tu as un peu plus de temps."]},
-corde:{c:"cardio",n:"Corde à sauter",v:"E9L1Vjr529s",vt:"Échauffement complet à la corde (6 min)",vk:"guide",
- how:["Saute sur l'avant des pieds, talons qui ne touchent pas le sol.","Genoux souples, coudes près du corps, ce sont les poignets qui tournent.","Si tu accroches la corde, continue quand même : le rythme compte plus que la perfection.","Mollets qui tirent : alterne 30 s de corde et 30 s de marche sur place."]},
-
-/* ---------- haut du corps ---------- */
-devcouche:{c:"haut",n:"Développé couché aux haltères",v:"-TwKa9GzwNM",vt:"Développé couché avec haltères — tuto",vk:"dedie",
- how:["Allongé sur le banc, un haltère dans chaque main, bras tendus au-dessus de la poitrine.","Descends les haltères en 3 secondes jusqu'au niveau de la poitrine, coudes à 45°.","Remonte en 1 seconde, sans verrouiller les coudes à fond.","Omoplates serrées et pieds bien ancrés au sol pendant toute la série."]},
-rowing:{c:"haut",n:"Rowing à un bras",v:"HdiNH4ybUTQ",vt:"Rowing avec une haltère en unilatéral",vk:"dedie",
- how:["Genou et main gauches en appui sur le banc, pied droit au sol, dos parallèle au sol.","Haltère dans la main droite, bras tendu vers le sol.","Tire le coude vers l'arrière le long du corps, jusqu'à ce que l'haltère touche tes côtes.","1 seconde de pause en haut, puis redescends en 2 secondes. Toutes les répétitions d'un côté, puis on change."]},
-devmilit:{c:"haut",n:"Développé épaules",v:"CE9KiCPFw0E",vt:"Technique du développé épaules aux haltères",vk:"dedie",
- how:["Debout, pieds largeur des hanches, un haltère dans chaque main à hauteur d'épaules.","Pousse à la verticale jusqu'à bras tendus, sans cambrer le dos.","Redescends en 2 secondes jusqu'aux épaules.","Serre les fessiers et les abdos pendant toute la série : c'est ce qui protège le bas du dos."]},
-trx_row:{c:"haut",n:"Tirage aux sangles",v:"URxg5RPwWdc",vt:"Séance complète haut du corps aux sangles",vk:"multi",
- vh:"Cette vidéo enchaîne plusieurs exercices. Celui qui t'intéresse est le TIRAGE (ou rowing) : de face, corps incliné en arrière, on tire le buste vers les poignées. Ignore le reste.",
- how:["Face au point d'ancrage, une poignée dans chaque main, bras tendus.","Recule les pieds et penche-toi en arrière, corps parfaitement droit des chevilles aux épaules.","Tire ton buste vers tes mains en amenant les coudes le long du corps.","Redescends en 2 secondes. Plus tu inclines le corps, plus c'est dur : c'est ton réglage de charge."]},
-trx_pompe:{c:"haut",n:"Pompes aux sangles",v:"PSpcwcUJn4I",vt:"5 exercices de pectoraux au TRX",vk:"multi",
- vh:"Cette vidéo montre 5 exercices. Prends uniquement le premier : la POMPE en suspension, dos au point d'ancrage, une poignée dans chaque main.",
- how:["Dos au point d'ancrage, une poignée dans chaque main, bras tendus devant la poitrine.","Avance les pieds pour te pencher en avant : plus tu es penché, plus c'est dur.","Descends en pliant les coudes jusqu'à ce que tes mains arrivent au niveau de la poitrine.","Repousse. Corps droit en permanence, pas de bassin qui s'affaisse."]},
-
-/* ---------- bras ---------- */
-curl:{c:"bras",n:"Curl marteau",v:"-3vQ5tTwubU",vt:"Curl aux haltères prise marteau",vk:"dedie",
- how:["Debout, un haltère dans chaque main, bras le long du corps, paumes face à toi (prise marteau).","Monte les haltères vers les épaules en gardant les coudes collés au corps.","Ne balance pas le buste : si tu dois t'aider du dos, la charge est trop lourde.","Redescends en 3 secondes jusqu'à bras tendus. C'est la descente qui fait grossir le bras."]},
-dips:{c:"bras",n:"Dips sur le banc",v:"DYu2ry33Zuw",vt:"Comment bien effectuer les dips au banc",vk:"dedie",
- how:["Assis au bord du banc, mains posées de chaque côté des hanches, doigts vers l'avant.","Avance les fesses dans le vide, jambes pliées à 90°, talons au sol.","Descends en pliant les coudes vers l'arrière, jusqu'à ce que les bras soient parallèles au sol. Pas plus bas.","Remonte sans verrouiller les coudes. Pour durcir : jambes tendues, ou un haltère posé sur les cuisses."]},
-triceps:{c:"bras",n:"Extension triceps",v:"TB_Idy--jaU",vt:"Extension triceps haltère — tuto",vk:"dedie",
- how:["Assis sur le banc, dos droit, un haltère tenu à deux mains au-dessus de la tête, bras tendus.","Descends l'haltère derrière la nuque en pliant les coudes, coudes serrés et pointés vers le haut.","Seuls les avant-bras bougent : les coudes restent en place.","Remonte sans verrouiller complètement. Charge légère : c'est une articulation fragile après 45 ans."]},
-
-/* ---------- bas du corps ---------- */
-goblet:{c:"bas",n:"Goblet squat",v:"qdfyNNXX8l0",vt:"Goblet Squat haltère — tuto complet",vk:"dedie",
- how:["Debout, pieds largeur d'épaules, un haltère tenu à deux mains contre la poitrine.","Descends en poussant les fesses vers l'arrière, jusqu'à cuisses parallèles au sol.","Compte 2 secondes à la descente, remonte en poussant par les talons.","Buste droit, regard devant. Les genoux suivent la pointe des pieds."]},
-rdl:{c:"bas",n:"Soulevé de terre roumain",v:"Iy3J5_qzUdo",vt:"Soulevé de terre roumain avec haltères",vk:"dedie",
- how:["Debout, un haltère dans chaque main devant les cuisses, jambes presque tendues.","Recule les hanches vers l'arrière en laissant glisser les haltères le long des jambes.","Descends jusqu'à sentir l'étirement à l'arrière des cuisses, dos parfaitement plat.","Remonte en poussant le bassin vers l'avant. Le mouvement vient des hanches, pas du dos."]},
-bulgare:{c:"bas",n:"Fente bulgare",v:"ACKECyABSSs",vt:"Fente bulgare avec haltères — technique",vk:"dedie",
- how:["Dos au banc, pose le dessus du pied arrière dessus, pied avant à un grand pas devant.","Un haltère dans chaque main, bras le long du corps.","Descends en 3 secondes jusqu'à ce que le genou avant forme un angle droit.","Remonte en poussant par le talon avant. Toutes les répétitions d'une jambe, puis on change."]},
-hipthrust:{c:"bas",n:"Hip thrust",v:"-GEF_TLBoC0",vt:"Hip thrust avec haltère — technique",vk:"dedie",
- how:["Assis au sol, haut du dos calé contre le côté du banc, pieds à plat au sol.","Pose un haltère à l'horizontale sur le haut des hanches, tenu à deux mains.","Pousse le bassin vers le plafond jusqu'à ce que le corps forme une ligne des genoux aux épaules.","2 secondes de contraction fessiers serrés en haut, puis redescends sans poser les fesses."]},
-stepup:{c:"bas",n:"Montée sur le banc",v:"9ticImtKKvg",vt:"Step up avec haltères",vk:"dedie",
- how:["Face au banc, un haltère dans chaque main.","Pose un pied entier sur le banc et monte en poussant uniquement avec cette jambe.","Ne prends pas d'élan avec la jambe du bas : c'est de la triche et ça ne muscle rien.","Redescends en contrôlant. Alterne les jambes à chaque répétition."]},
-mollets:{c:"bas",n:"Extensions mollets",v:"_96rm7OKHro",vt:"Extensions des mollets debout avec haltères",vk:"dedie",
- how:["Debout, un haltère dans chaque main, bras le long du corps.","Monte le plus haut possible sur la pointe des pieds.","2 secondes de pause en haut, puis redescends lentement talons vers le sol.","Sur une marche pour plus d'amplitude, si tu as de quoi te tenir."]},
-kb_swing:{c:"kb",n:"Kettlebell swing",v:"IxgnCZ3oKuE",vt:"Comment faire un kettlebell swing",vk:"dedie",
- how:["Kettlebell au sol devant toi, pieds un peu plus larges que les épaules.","Attrape-la à deux mains, dos plat, et balance-la entre tes jambes en reculant les hanches.","Projette les hanches vers l'avant d'un coup sec : c'est ça qui envoie la kettlebell, pas les bras.","Elle monte à hauteur de poitrine maximum. Laisse-la redescendre et enchaîne."]},
-
-/* ---------- abdos ---------- */
-roue:{c:"abdo",n:"Roue abdominale",v:"yJ2Or6zX3LM",vt:"Roue abdominale : exercices de progression",vk:"multi",
- vh:"Cette vidéo présente plusieurs niveaux. Prends la VERSION À GENOUX avec amplitude courte, montrée en premier. Les versions debout ne te concernent pas encore.",
- how:["À genoux, roue posée au sol sous les épaules, mains sur les poignées.","Rentre le bassin (fesses serrées, bas du dos plaqué) : c'est la position à ne jamais perdre.","Roule vers l'avant seulement jusqu'où tu peux garder le dos plat. Au début, 40 cm suffisent.","Reviens en tirant avec les abdos. Si tu cambres, tu es allé trop loin : réduis la distance."]},
-planche:{c:"abdo",n:"Gainage planche",v:"bG17b4f_4bg",vt:"Gainage planche et dead bug — la bonne technique",vk:"multi",
- vh:"La vidéo montre deux exercices. Ici, regarde uniquement la PLANCHE (la première partie).",
- how:["Sur les avant-bras et la pointe des pieds, coudes à l'aplomb des épaules.","Corps en ligne droite des talons à la tête, fesses ni hautes ni affaissées.","Rentre le bassin et serre les fessiers : la planche se fait avec les fesses autant qu'avec le ventre.","40 secondes parfaites valent mieux que 90 secondes le dos creusé."]},
-deadbug:{c:"abdo",n:"Dead bug",v:"H5Wy9OlBrs0",vt:"Dead bug — exercice de gainage",vk:"dedie",
- how:["Allongé sur le dos, bras tendus vers le plafond, genoux pliés à 90° au-dessus des hanches.","Plaque le bas du dos au sol : il ne doit jamais décoller de toute la série.","Tends lentement la jambe droite et le bras gauche vers le sol, sans les poser.","Reviens, puis change de côté. Une répétition = un aller-retour de chaque côté."]},
-gainlat:{c:"abdo",n:"Gainage latéral",v:"XI69V50B1C0",vt:"Planche latérale surélevée",vk:"dedie",
- how:["Sur le côté, en appui sur un avant-bras, coude sous l'épaule, jambes tendues l'une sur l'autre.","Décolle les hanches et garde le corps parfaitement aligné.","Ne laisse pas le bassin redescendre : c'est là que l'exercice se perd.","Version plus dure : pieds surélevés sur le banc."]},
-abdo8:{c:"abdo",n:"Circuit abdos 8 min",v:"5DOT1R8zEFE",vt:"Circuit 8 minutes abdos intense (ventre plat)",vk:"guide",
- how:["Séance filmée : tu poses le téléphone, tu lances, tu suis.","Aucun matériel, au sol.","Si un exercice est trop dur, fais la version plus facile ou repose-toi jusqu'au suivant."]},
-abdo10:{c:"abdo",n:"Séance abdos 10 min",v:"bNgGFc-edJY",vt:"Détruisez vos abdos en 10 minutes",vk:"guide",
- how:["Séance filmée à suivre en direct.","Plus dure que celle de 8 minutes : garde-la pour le jeudi, quand les jambes sont fraîches."]},
-abdo8b:{c:"abdo",n:"Abdos & ventre plat 8 min",v:"c3dwKf5dY3U",vt:"Abdos visibles et ventre plat en 8 min",vk:"guide",
- how:["Séance filmée à suivre en direct.","Alterne-la avec les autres pour ne pas t'ennuyer."]},
-
-/* ---------- boxe ---------- */
-boxe_base:{c:"boxe",n:"Sac de frappe — les bases",v:"hwdFiliBLYw",vt:"Entraînement sac de frappe débutant en boxe",vk:"dedie",
- how:["À regarder UNE FOIS, avant ta toute première séance de boxe.","Garde haute, menton rentré, coudes près du corps.","La puissance vient de la rotation des hanches et de la poussée des jambes, jamais des épaules seules.","Bande-toi les poignets ou mets des gants : c'est la blessure classique du sac."]},
-boxe_ench:{c:"boxe",n:"Enchaînements au sac",v:"_UdnqQwlqPo",vt:"5 enchaînements au sac de frappe",vk:"multi",
- vh:"La vidéo montre 5 enchaînements. N'essaie pas de tous les retenir : prends-en UN, fais-le pendant toute la séance, et change d'enchaînement la semaine suivante.",
- how:["Enchaînement le plus simple pour commencer : direct bras avant, direct bras arrière (jab-cross).","Frappe, puis reviens immédiatement en garde avant la frappe suivante.","Reste mobile sur tes appuis entre les séries, ne reste pas planté.","Souffle à chaque coup : c'est ce qui te permet de tenir la minute."]},
-boxe_pied:{c:"boxe",n:"Coups de pied (low kick)",v:"Uhsluqme6cQ",vt:"Apprendre le low kick — coup de pied",vk:"dedie",
- how:["Pivote sur le pied d'appui, hanche qui tourne, et frappe avec le tibia — pas avec le pied.","Vise le milieu du sac, à hauteur de cuisse. Ne frappe jamais à hauteur de tête au début.","Garde les mains hautes pendant le coup de pied : c'est le réflexe qu'on perd en premier.","Va-y progressivement : les adducteurs et les hanches ne sont pas habitués, 5 à 10 coups par jambe suffisent au début."]},
-boxe_guide:{c:"boxe",n:"Séance de boxe guidée",v:"T2UotoEj0hs",vt:"Entraînement de 18 min sur sac de frappe — débutant",vk:"guide",
- how:["Séance filmée de 18 minutes, chronomètre inclus : tu lances et tu suis.","Alternative au format libre les jours où tu n'as pas envie de réfléchir."]},
-
-/* ---------- cardio ---------- */
-ellipt:{c:"cardio",n:"Elliptique",v:"Q69R32Pr_Do",vt:"Guidage 30/30 — chrono en musique",vk:"guide",
- how:["Le seul appareil totalement silencieux que tu possèdes : parfait à 7 h du matin.","Les 3 premières minutes en douceur : elles remplacent l'échauffement.","Ensuite, allure régulière — tu dois pouvoir tenir une conversation.","Si tu t'ennuies, lance la vidéo et alterne 1 minute vive / 1 minute lente."]},
-tabata:{c:"cardio",n:"Tabata silencieux",v:"aY0Fe_1b9rM",vt:"10 min cardio Tabata sans matériel",vk:"multi",
- vh:"La vidéo donne le format et le rythme, mais elle contient des sauts (jumping jacks, burpees) qui font du bruit. Remplace-les par les quatre mouvements silencieux listés ci-dessous.",
- how:["Format : 20 secondes à fond, 10 secondes de repos, 8 fois de suite. Un bloc dure 4 minutes.","Les 4 mouvements silencieux à alterner : squat au poids du corps, pompes, fentes alternées, montées de genoux en planche (pieds qui glissent, jamais sautés).","Deux tours de chaque : squat, pompes, fentes, planche, puis on recommence.","Vingt secondes à fond veut dire à fond. C'est court, c'est fait pour."]},
-tapis:{c:"cardio",n:"Tapis de course",v:"Q69R32Pr_Do",vt:"Guidage 30/30 — chrono en musique",vk:"guide",
- how:["Réservé au week-end : trop bruyant pour une séance à 7 h du matin.","Préfère l'inclinaison (6 à 8 %) à la vitesse : moins de choc pour les genoux.","Allure régulière, tu dois pouvoir parler."]},
-/* ---------- étirements ---------- */
-etire_post:{c:"etire",n:"Étirements post-séance",v:"_KmA3yHG7dM",vt:"Étirements post-séance — 10 minutes",vk:"guide",
- how:["Séance filmée : tu suis en direct, aucun matériel.","Version courte : fais les 4 premières minutes."]},
-etire_bas:{c:"etire",n:"Étirements bas du corps",v:"TbCyoyfsdrY",vt:"Étirement du bas du corps — 8 minutes",vk:"guide",
- how:["À utiliser après les séances de jambes.","30 secondes par position, respiration lente, jamais dans la douleur."]},
-etire_haut:{c:"etire",n:"Étirements haut du corps",v:"Gf8jkVlqvbI",vt:"Étirement du haut du corps — 8 minutes",vk:"guide",
- how:["À utiliser après les séances de haut du corps et après la boxe.","Insiste sur les pectoraux et les épaules."]}
+ pompe:{n:"Pompes classiques",how:"Corps droit, coudes à 45°. Trop dur en fin de séance ? Termine sur les genoux."},
+ large:{n:"Pompes larges",how:"Mains plus écartées que les épaules, descends en contrôlant."},
+ serree:{n:"Pompes serrées",how:"Mains rapprochées sous la poitrine, coudes le long du corps."},
+ tyson:{n:"Pompes Mike Tyson",how:"Départ fesses hautes, plonge poitrine vers l'avant puis remonte bras tendus. Commence avec une petite amplitude, sans cambrer."},
+ trx:{n:"Tirage aux sangles",yt:"URxg5RPwWdc",how:"Vérifie l'ancrage. Corps droit, tire la poitrine vers les mains."},
+ squat:{n:"Squats",how:"Fesses en arrière, buste droit, genoux dans l'axe des pieds."},
+ fente:{n:"Fentes (25 par jambe)",how:"Grand pas en arrière, genou avant au-dessus du pied. Alterne."},
+ swing:{n:"Kettlebell swing",yt:"IxgnCZ3oKuE",how:"Coup de hanches sec, les bras ne tirent pas. Dos plat."},
+ devel:{n:"Développé épaules kettlebell (25 par bras)",how:"Fessiers et abdos serrés, pousse à la verticale sans cambrer."},
+ halo:{n:"Halo kettlebell",how:"Tourne la kettlebell autour de la tête, change de sens à mi-série. Abdos serrés."},
+ corde:{n:"Corde à sauter",yt:"E9L1Vjr529s",how:"Sur l'avant des pieds, petits sauts. Si tu accroches, repars."},
+ burpee:{n:"Burpees",how:"Mains au sol, recule en planche, reviens, redresse-toi. Sans saut ni pompe au début."},
+ climber:{n:"Mountain climbers",how:"Épaules au-dessus des mains, bassin bas, ramène un genou après l'autre."},
+ planche:{n:"Planche",yt:"bG17b4f_4bg",how:"Ligne droite des talons à la tête, fesses serrées, respire."},
+ latg:{n:"Gainage latéral gauche",yt:"XI69V50B1C0",how:"Hanches hautes. Sur les genoux si besoin."},
+ latd:{n:"Gainage latéral droit",yt:"XI69V50B1C0",how:"Hanches hautes. Sur les genoux si besoin."},
+ hollow:{n:"Hollow hold",how:"Bas du dos plaqué au sol. Plie les genoux si le dos décolle."},
+ roue:{n:"Roue abdominale",yt:"yJ2Or6zX3LM",how:"À genoux, bassin rentré, va seulement jusqu'où le dos reste plat."},
+ deadbug:{n:"Dead bug",yt:"H5Wy9OlBrs0",how:"Bas du dos collé au sol, bras et jambe opposés, lentement."}
 };
 
-/* =========================================================
-   SÉANCES — chaque ligne indique série, répétitions, charge,
-   repos et durée. Rien n'est laissé à l'interprétation.
-   ========================================================= */
-const S=[
-{id:"lun",j:"Lundi",t:"Haut du corps & bras",sig:"var(--signal)",f:"Force",
- intro:"Charges de départ indiquées pour chaque exercice. Quand tu réussis toutes tes séries proprement, tu montes de 2 kg la fois suivante.",
- b:[
- ["Échauffement","",[["ech","Vidéo guidée · 2 min",120],["corde","2 × 1 min · 30 s de repos entre les deux",150]]],
- ["Bloc A — 3 tours","Les deux à la suite sans pause, puis 45 s de repos avant le tour suivant.",[
-   ["devcouche","3 séries × 10 répétitions · 10 kg dans chaque main · descente en 3 s",165],
-   ["rowing","3 séries × 10 répétitions par bras · 14 kg",315]]],
- ["Bloc B — 3 tours","Les deux à la suite, puis 40 s de repos.",[
-   ["trx_pompe","3 séries × 12 répétitions · poids du corps",135],
-   ["trx_row","3 séries × 12 répétitions · poids du corps",225]]],
- ["Bras — 2 tours","Les deux à la suite, puis 40 s de repos.",[
-   ["curl","2 séries × 12 répétitions · 10 kg dans chaque main · descente en 3 s",110],
-   ["dips","2 séries × 12 répétitions · poids du corps",150]]],
- ["Abdos","",[
-   ["roue","3 séries × 10 répétitions · à genoux · 35 s de repos",195],
-   ["gainlat","1 série × 30 s de chaque côté",80]]],
- ["Étirements","",[["etire_haut","Les 2 premières minutes",120]]]]},
+const WARM=[["Marche sur place, cercles de bras","Réveille le corps doucement"],["Cercles de hanches et de genoux","Amplitude progressive"],["Squats lents","Descends un peu plus à chaque fois"],["Avance sur les mains jusqu'à la planche","Puis reviens"],["Halo léger avec la kettlebell","Change de sens à mi-temps"],["Montées de genoux douces","Monte le rythme"]];
+const COOL=[["Étirement des pectoraux","Main contre un mur, change à mi-temps"],["Étirement cuisses et hanches","Fente basse, change à mi-temps"],["Posture de l'enfant","Respire lentement"]];
 
-{id:"mar",j:"Mardi",t:"Cardio silencieux & abdos",sig:"var(--cool)",f:"Cardio",
- intro:"Aucun bruit : elliptique et travail au sol. Les 3 premières minutes d'elliptique servent d'échauffement, tu enchaînes directement.",
- b:[
- ["Cardio","Corde d'abord, elliptique ensuite. Les 3 premières minutes en douceur servent d'échauffement.",[
-   ["corde","4 × 1 min · 30 s de repos entre les séries",360],
-   ["ellipt","6 min en continu · allure modérée",360]]],
- ["Tabata","20 secondes à fond, 10 secondes de repos, 8 fois. Squat, pompes, fentes, planche — deux tours de chaque.",[
-   ["tabata","1 bloc de 4 min · poids du corps · sans saut",240]]],
- ["Abdos","",[
-   ["abdo10","Séance guidée · 10 min · tu suis la vidéo",600],
-   ["gainlat","1 série × 40 s de chaque côté",100]]],
- ["Étirements","",[["etire_post","Les 2 premières minutes",120]]]]},
+/* ---------- Programme : 0 = dimanche. r = répétitions, s = secondes ---------- */
+const r=(id,n)=>({id,r:n}),s=(id,n)=>({id,s:n});
+const burpees=()=>({id:"burpee",r:Math.min(50,20+5*(weekNo()-1))});
+const PLAN={
+1:{j:"Lundi",t:"Classique",ex:()=>[r("pompe",50),r("squat",50),r("swing",50),s("corde",120),s("planche",50)]},
+2:{j:"Mardi",t:"Tirage & burpees",ex:()=>[r("trx",50),r("fente",50),r("devel",50),burpees(),s("latg",50),s("latd",50)]},
+3:{j:"Mercredi",t:"Large",ex:()=>[r("large",50),r("squat",50),r("swing",50),s("climber",50),s("hollow",50)]},
+4:{j:"Jeudi",t:"Serré",ex:()=>[r("serree",50),r("fente",50),r("halo",50),burpees(),r("roue",20)]},
+5:{j:"Vendredi",t:"Tirage & corde",ex:()=>[r("trx",50),r("squat",50),r("swing",50),s("corde",120),s("deadbug",50)]},
+6:{j:"Samedi",t:"Grande séance · 2 tours",tours:2,ex:()=>[r("tyson",50),r("fente",50),r("devel",50),burpees(),s("planche",50)]},
+0:{j:"Dimanche",t:"Version légère",ex:()=>[r("pompe",25),r("squat",25),r("swing",25),s("corde",60),s("planche",30)]}
+};
+const ORDER=[1,2,3,4,5,6,0];
+const PAUSE=45;
 
-{id:"mer",j:"Mercredi",t:"Bas du corps",sig:"var(--signal)",f:"Force",
- intro:"Les jambes sont la plus grosse masse musculaire du corps : c'est la séance qui protège le mieux ton métabolisme pendant la perte de poids.",
- b:[
- ["Échauffement","",[["ech","Vidéo guidée · 2 min",120],["corde","2 × 1 min · 30 s de repos entre les deux",150]]],
- ["Bloc A — 3 tours","Les deux à la suite, puis 45 s de repos.",[
-   ["goblet","3 séries × 12 répétitions · 1 haltère de 14 kg à deux mains · 2 s à la descente",180],
-   ["rdl","3 séries × 12 répétitions · 12 kg dans chaque main",270]]],
- ["Bloc B — 3 tours","Les deux à la suite, puis 45 s de repos.",[
-   ["bulgare","3 séries × 10 répétitions par jambe · 8 kg dans chaque main",255],
-   ["hipthrust","3 séries × 15 répétitions · 1 haltère de 14 kg sur les hanches",270]]],
- ["Mollets","",[["mollets","2 séries × 20 répétitions · 14 kg dans chaque main · 20 s de repos",130]]],
- ["Abdos","",[
-   ["deadbug","2 séries × 10 répétitions de chaque côté",150],
-   ["planche","2 séries × 45 s",150]]],
- ["Étirements","",[["etire_bas","Les 2 premières minutes",120]]]]},
+/* ---------- Stockage ---------- */
+const KEY="fit20_v1";
+let state={done:{},mes:[]};
+try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert("Impossible d'enregistrer sur cet appareil.");}}
 
-{id:"jeu",j:"Jeudi",t:"Cardio, bras & abdos",sig:"var(--cool)",f:"Récupération active",
- intro:"Séance silencieuse et facile côté jambes. Le cardio te sert d'échauffement, on enchaîne directement sur les bras.",
- b:[
- ["Cardio","Corde puis elliptique, 12 minutes en tout. Le test : tu dois pouvoir parler.",[
-   ["corde","3 × 1 min · 30 s de repos entre les séries",270],
-   ["ellipt","7 min 30 en continu · allure modérée",450]]],
- ["Bras — 3 tours","Les deux à la suite, puis 40 s de repos.",[
-   ["triceps","3 séries × 12 répétitions · 1 haltère de 10 kg à deux mains",240],
-   ["curl","3 séries × 12 répétitions · 10 kg dans chaque main",165]]],
- ["Abdos","",[["abdo8","Séance guidée · 8 min · tu suis la vidéo",480]]],
- ["Étirements","",[["etire_post","Les 2 premières minutes",120]]]]},
+/* ---------- Outils ---------- */
+const $=q=>document.querySelector(q);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const frDate=v=>v.split("-").reverse().slice(0,2).join("/");
+const monday=d=>{const m=new Date(d);m.setHours(12,0,0,0);m.setDate(m.getDate()-(m.getDay()+6)%7);return m;};
+function weekNo(){return state.start?Math.max(1,Math.round((monday(new Date())-monday(state.start+"T12:00"))/6048e5)+1):1;}
+const video=e=>e.yt?"https://www.youtube.com/watch?v="+e.yt:"https://www.youtube.com/results?search_query="+encodeURIComponent(e.n.split(" (")[0]+" technique");
+function dateOf(dow){const d=new Date();d.setDate(d.getDate()+ORDER.indexOf(dow)-ORDER.indexOf(d.getDay()));return iso(d);}
 
-{id:"ven",j:"Vendredi",t:"Circuit complet",sig:"var(--gold)",f:"Force + cardio",
- intro:"Un seul bloc sans temps mort, et sans bruit : la séance qui dépense le plus par minute. Si tu dois en sauter une dans la semaine, choisis celle-ci — jamais lundi ni mercredi.",
- b:[
- ["Échauffement","",[["ech","Vidéo guidée",180]]],
- ["Circuit — 3 tours","Les 5 exercices à la suite : 40 secondes de travail, 20 secondes de repos. Un tour dure 5 minutes, puis 1 minute de pause.",[
-   ["kb_swing","40 s · kettlebell de 8 kg",180],
-   ["trx_pompe","40 s · poids du corps",180],
-   ["stepup","40 s en alternant les jambes · 8 kg dans chaque main",180],
-   ["trx_row","40 s · poids du corps",180],
-   ["corde","40 s",300]]],
- ["Abdos","",[
-   ["roue","3 séries × 12 répétitions · à genoux",195],
-   ["deadbug","2 séries × 12 répétitions de chaque côté",150],
-   ["gainlat","1 série × 40 s de chaque côté",100]]],
- ["Étirements","",[["etire_post","Les 2 premières minutes",120]]]]},
-
-{id:"we",j:"Samedi ou dimanche",t:"Séance longue & sac de frappe",sig:"var(--line)",f:"Complète",
- intro:"Le seul créneau où le bruit ne pose pas de problème : c'est ici que le sac de frappe et la corde à sauter trouvent leur place. Plus de séries, un vrai échauffement, et le bloc le plus complet de la semaine.",
- b:[
- ["Échauffement","",[["mobilite","Les 5 premières minutes",300],["corde","2 × 1 min",180],["tapis","Ou 3 min de tapis en remplacement de la corde",0]]],
- ["Force — 3 tours","Les 5 exercices à la suite, puis 90 s de repos avant le tour suivant.",[
-   ["goblet","3 séries × 12 répétitions · 14 kg",165],
-   ["devcouche","3 séries × 12 répétitions · 10 kg dans chaque main",150],
-   ["rdl","3 séries × 12 répétitions · 12 kg dans chaque main",165],
-   ["trx_row","3 séries × 12 répétitions · poids du corps",135],
-   ["bulgare","3 séries × 10 répétitions par jambe · 8 kg dans chaque main",480]]],
- ["Sac de frappe","8 fois de suite : 1 minute de frappe, puis 30 secondes de repos. Rounds impairs en frappes rapides et légères, rounds pairs en frappes lentes et puissantes.",[
-   ["boxe_base","À regarder une fois, avant la première séance",0],
-   ["boxe_ench","Choisis 1 enchaînement de poings et garde-le toute la séance",720],
-   ["boxe_pied","Ajoute des coups de pied sur 2 ou 3 rounds, pas plus au début",0],
-   ["boxe_guide","Ou lance cette séance guidée et suis-la à la place",0]]],
- ["Bras & épaules — 3 tours","Les deux à la suite, puis 40 s de repos.",[
-   ["devmilit","3 séries × 12 répétitions · 8 kg dans chaque main",150],
-   ["dips","3 séries × 12 répétitions · poids du corps",225]]],
- ["Abdos","",[["abdo8b","Séance guidée · 8 min",480]]],
- ["Étirements","",[["etire_bas","Les 6 premières minutes",360]]]]}
-];
-
-/* Durée réelle : somme des temps de chaque ligne, repos compris. */
-function secBloc(bl){return bl[2].reduce((a,x)=>a+(x[2]||0),0);}
-function secSeance(s){return s.b.reduce((a,bl)=>a+secBloc(bl),0);}
-function fmt(sec){const m=Math.floor(sec/60),r=sec%60;return r?m+' min '+String(r).padStart(2,'0'):m+' min';}
-
-/* ================= STOCKAGE ================= */
-const KEY='prog30_v2';
-const STORE=(()=>{
-  const ws=(typeof window!=='undefined'&&window.storage)?window.storage:null;
-  return{
-    async get(k){if(ws){try{const r=await ws.get(k);if(r&&r.value)return r.value;}catch(e){}}try{return localStorage.getItem(k);}catch(e){return null;}},
-    async set(k,v){if(ws){try{await ws.set(k,v);return;}catch(e){}}try{localStorage.setItem(k,v);}catch(e){}}
-  };
-})();
-let state={chk:{},notes:{},grid:{},mes:{}};
-let saveT=null;
-async function load(){try{const v=await STORE.get(KEY);if(v)state={...state,...JSON.parse(v)};}catch(e){}}
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>STORE.set(KEY,JSON.stringify(state)),350);}
-const yt=id=>'https://www.youtube.com/watch?v='+id;
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const VKL={guide:"Vidéo guidée — tu suis en direct",dedie:"Démo de cet exercice",multi:"⚠ Plusieurs exercices dans la vidéo"};
-
-function vidHTML(e){
-  let h='<div class="vwrap"><span class="vk '+e.vk+'">'+VKL[e.vk]+'</span>';
-  if(e.vh)h+='<div class="vh">'+esc(e.vh)+'</div>';
-  h+='<div><a class="vid" href="'+yt(e.v)+'" target="_blank" rel="noopener">▶ '+esc(e.vt)+'</a></div></div>';
-  return h;
-}
-function howHTML(e){return '<ol class="how">'+e.how.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';}
-
-/* ================= SEMAINE ================= */
-function renderSem(){
-  let h='<h2>La semaine</h2><p class="lede">Trois séances de force, deux de cardio, un circuit — et des abdominaux tous les jours. Le samedi ou le dimanche selon ton week-end : l\'autre jour est un repos complet.</p>';
-  S.forEach(s=>{
-    h+='<button class="day" data-id="'+s.id+'" style="--sig:'+s.sig+'">'
-     +'<div class="dn">'+esc(s.j.slice(0,3)).toUpperCase()+'</div>'
-     +'<div class="dt"><strong>'+esc(s.t)+'</strong><span>'+esc(s.f)+'</span></div>'
-     +'<div class="dd">'+fmt(secSeance(s))+'</div></button>';
+function steps(day){
+  const p=PLAN[day],out=[];
+  WARM.forEach(w=>out.push({type:"work",bloc:"Échauffement",name:w[0],sub:w[1],s:30}));
+  const tours=p.tours||1;
+  for(let t=1;t<=tours;t++)p.ex().forEach(x=>{
+    const e=EX[x.id],bloc=tours>1?"Tour "+t+"/"+tours:"Séance";
+    out.push({type:"rest",bloc:"Pause",name:e.n,sub:e.how,s:PAUSE});
+    out.push({type:"work",bloc,name:e.n,sub:e.how,reps:x.r||0,s:x.s||x.r*(x.id==="burpee"?5:3)});
   });
-  h+='<h2>Le bruit</h2><div class="card"><p>Seul le <b>tapis de course</b> est écarté des séances de semaine : il résonne dans toute la maison. Il revient le samedi, en option.</p><p style="font-size:14px;color:var(--slate)">La corde à sauter reste au programme — au garage. Et le tabata du mardi remplace le tapis : 20 secondes à fond, 10 secondes de repos, huit fois. Squat, pompes, fentes et planche, aucun matériel.</p></div>'
-   +'<h2>Comment lire une séance</h2><div class="card"><ul>'
-   +'<li>Chaque ligne indique <b>le nombre de séries, de répétitions, la charge et le repos</b>. Il n\'y a rien à deviner.</li>'
-   +'<li>Sous chaque exercice, des étapes numérotées décrivent le mouvement. Elles suffisent : la vidéo sert à vérifier, pas à comprendre.</li>'
-   +'<li>Une étiquette dit à quoi t\'attendre en cliquant : <b>vidéo guidée</b> (tu suis en direct), <b>démo</b> (un seul exercice), ou <b>plusieurs exercices</b> — et dans ce dernier cas, une phrase te dit exactement lequel prendre.</li>'
-   +'<li>Les charges indiquées sont des points de départ. Elles se règlent en une séance : voir l\'onglet Charges.</li>'
-   +'</ul></div>';
-  h+='<h2>Ce qui va se passer</h2><div class="card"><p>Tu pars de 89 kg pour 1,80 m. En visant <b>0,4 à 0,5 kg par semaine</b> — le rythme qui préserve le muscle — tu arrives autour de <b>81-82 kg en quatre mois</b>.</p>'
-   +'<ul><li><b>Semaines 1 à 4</b> — le corps s\'adapte, la balance bouge vite (de l\'eau surtout), les charges montent. Ne te fie pas encore aux chiffres.</li>'
-   +'<li><b>Semaines 5 à 10</b> — la vraie perte de gras, environ 2 kg par mois. Régulière et peu spectaculaire.</li>'
-   +'<li><b>Semaines 11 à 16</b> — c\'est là que le physique change visiblement. Les derniers kilos sont ceux qui se voient.</li></ul></div>';
-  document.getElementById('sem').innerHTML=h;
-  document.querySelectorAll('.day').forEach(b=>b.onclick=()=>showSeance(b.dataset.id));
+  COOL.forEach(c=>out.push({type:"work",bloc:"Retour au calme",name:c[0],sub:c[1],s:30}));
+  return out;
 }
+const minutes=day=>Math.round(steps(day).reduce((a,x)=>a+x.s,0)/60);
 
-function showSeance(id){
-  const s=S.find(x=>x.id===id);if(!s)return;
-  let h='<button class="back" id="btnBack">← La semaine</button>';
-  h+='<div class="s-kick">'+esc(s.j)+'</div><div class="s-title">'+esc(s.t)+'</div>'
-   +'<div class="chips"><span class="chip">'+esc(s.f)+'</span><span class="chip">'+fmt(secSeance(s))+'</span></div>';
-  h+='<p class="lede" style="margin-top:16px">'+esc(s.intro)+'</p>';
-  let i=0;
-  s.b.forEach(bl=>{
-    h+='<div class="bloc"><div class="bloc-h"><h4>'+esc(bl[0])+'</h4><span>'+fmt(secBloc(bl))+'</span></div>';
-    if(bl[1])h+='<p class="bloc-note">'+esc(bl[1])+'</p>';
-    bl[2].forEach(x=>{
-      const e=EX[x[0]];if(!e)return;
-      const k=id+'_'+(i++),on=!!state.chk[k];
-      h+='<div class="ex"><button class="chk" aria-pressed="'+on+'" data-k="'+k+'" aria-label="Fait">✓</button>'
-       +'<div class="ex-b"><div class="ex-n">'+esc(e.n)+'</div>'
-       +'<div class="ex-p">'+esc(x[1])+'</div>'
-       +howHTML(e)+vidHTML(e)+'</div></div>';
-    });
-    h+='</div>';
-  });
-  h+='<div style="margin-top:30px"><label class="fl" for="nt">Charges utilisées et ressenti</label>'
-   +'<textarea id="nt" placeholder="Ex. développé 3×10 à 12 kg, facile · rowing 14 kg ok · sangles pieds reculés d\'un pas">'+esc(state.notes[id]||'')+'</textarea></div>';
-  const el=document.getElementById('seance');
-  el.innerHTML=h;
-  ['sem','ventre','suivi','nut','prog','meth','lib'].forEach(x=>document.getElementById(x).classList.add('hide'));
-  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected','false'));
-  el.classList.remove('hide');window.scrollTo({top:0});
-  document.getElementById('btnBack').onclick=()=>{el.classList.add('hide');go('sem');};
-  el.querySelectorAll('.chk').forEach(b=>b.onclick=()=>{
-    const k=b.dataset.k,on=!state.chk[k];
-    if(on)state.chk[k]=1;else delete state.chk[k];
-    b.setAttribute('aria-pressed',on);save();
-  });
-  document.getElementById('nt').oninput=e=>{state.notes[id]=e.target.value;save();};
-}
+/* ---------- Écrans ---------- */
+let tab="jour",sel=new Date().getDay();
 
-/* ================= VENTRE ================= */
-function renderVentre(){
-  document.getElementById('ventre').innerHTML=`
-<h2>Le ventre plat</h2>
-<p class="lede">Tu as raison de le demander : il n'y avait pas assez d'abdominaux. Il y en a désormais <b>dans chacune des six séances</b>, entre 6 et 10 minutes à chaque fois. Mais je te dois la vérité sur ce qui marche et ce qui ne marche pas.</p>
-
-<div class="card"><h3 style="margin-top:0">Ce qui ne marche pas</h3><p><b>On ne perd pas de gras à un endroit précis en le faisant travailler.</b> Aucune quantité d'abdominaux ne fera fondre le ventre — c'est la chose la plus contre-intuitive de tout ce programme, et la plus solidement établie. Le gras part de partout à la fois, dans un ordre déterminé par la génétique, et chez l'homme le ventre est souvent la dernière zone à céder.</p>
-<p>Si les abdominaux suffisaient, tous les gens qui en font auraient le ventre plat. Ce n'est pas le cas.</p></div>
-
-<div class="card"><h3 style="margin-top:0">Ce qui marche, dans l'ordre</h3><ul>
-<li><b>1 · Perdre du gras.</b> Le ventre devient plat quand le taux de masse grasse descend. Pour un homme de 49 ans, la ceinture abdominale commence à se dessiner vers 15 % de masse grasse. À 89 kg tu es probablement autour de 24-26 % : il te faut donc perdre 7 à 9 kg. Tout se joue dans l'onglet Assiette.</li>
-<li><b>2 · Muscler la sangle abdominale.</b> Un muscle épais se voit à un taux de gras plus élevé qu'un muscle inexistant. C'est là que servent la roue et les séances guidées : ils ne brûlent pas le gras, ils préparent ce qu'on verra en dessous.</li>
-<li><b>3 · Le gainage profond et la posture.</b> Le transverse est la sangle qui maintient les viscères. Bien tonique, il rentre le ventre au repos — l'effet est immédiat et visible avant même la perte de gras. C'est le rôle de la planche, du dead bug et du gainage latéral.</li>
-<li><b>4 · Ce qui gonfle.</b> Un ventre peut paraître bombé sans excès de gras : alcool, repas trop copieux le soir, sel, manque de sommeil, digestion difficile. Ces effets-là partent en quelques jours.</li>
-</ul></div>
-
-<h2>Les trois exercices qui comptent</h2>
-<div class="card"><ul>
-<li><b>La roue abdominale</b> — de loin le meilleur outil que tu possèdes. Elle travaille la sangle entière en résistant à l'extension du dos, ce qui est exactement sa fonction réelle. Trois séries, trois fois par semaine, en gardant le bas du dos plaqué.</li>
-<li><b>Le dead bug</b> — l'exercice le moins spectaculaire et le plus utile après 45 ans. Il apprend à maintenir le bas du dos plat pendant que les membres bougent, ce qui protège les lombaires.</li>
-<li><b>Le gainage latéral</b> — les obliques dessinent les côtés de la taille. C'est ce qui donne l'impression d'un ventre resserré plutôt que simplement plat.</li>
-</ul>
-<p>Les séances guidées en vidéo complètent tout ça et évitent la lassitude. Elles ont l'avantage de ne demander aucune décision : tu lances, tu suis.</p></div>
-
-<div class="note">Un crunch classique n'est pas dangereux mais c'est le moins rentable des exercices d'abdominaux, et il malmène le bas du dos si on le répète à l'infini. C'est pour ça qu'il n'y en a pas ici.</div>`;
-}
-
-/* ================= SUIVI ================= */
-function renderSuivi(){
-  let h='<h2>Assiduité</h2><p class="lede">Une case par séance. Cinq séances sur six chaque semaine pendant quatre mois produisent un résultat que six séances pendant trois semaines ne produiront jamais.</p>';
-  h+='<div class="gridwrap"><div class="wk head"><div class="lbl"></div>'+S.map(s=>'<div>'+s.j.slice(0,3).toUpperCase()+'</div>').join('')+'</div>';
-  for(let w=1;w<=16;w++){
-    h+='<div class="wk"><div class="lbl">S'+w+'</div>';
-    S.forEach(s=>{const k='w'+w+'_'+s.id;h+='<button class="dot" aria-pressed="'+(!!state.grid[k])+'" data-g="'+k+'" aria-label="Semaine '+w+'"></button>';});
-    h+='</div>';
+function coach(){
+  const tips=[];
+  const w=state.mes.filter(m=>m.p),last=w[w.length-1];
+  if(!last||(Date.now()-Date.parse(last.d))>7*864e5)tips.push("Pèse-toi et mesure ton tour de taille cette semaine (onglet Suivi).");
+  if(last){
+    const ref=[...w].reverse().find(m=>Date.parse(last.d)-Date.parse(m.d)>=20*864e5);
+    if(ref){
+      const rate=(ref.p-last.p)/((Date.parse(last.d)-Date.parse(ref.d))/6048e5),t=ref.t&&last.t?ref.t-last.t:0;
+      if(rate>1)tips.push("Tu perds vite : mange un peu plus, surtout des protéines.");
+      else if(rate<0.1&&t<1&&last.p>86)tips.push("Ça stagne depuis 3 semaines : regarde l'assiette (alcool, grignotage, féculents).");
+      else tips.push("Bonne tendance. Continue comme ça.");
+    }
   }
-  h+='</div><p class="lede" id="gCount" style="margin-top:14px"></p>';
-  h+='<h2>Poids & tour de taille</h2><p class="lede">Le tour de taille juge mieux que la balance. Mesure-le au niveau du nombril, le matin, debout, sans rentrer le ventre.</p>'
-   +'<table><thead><tr><th>Semaine</th><th>Poids (kg)</th><th>Taille (cm)</th></tr></thead><tbody>';
-  for(let w=1;w<=16;w++){
-    h+='<tr><td>S'+w+'</td><td><input type="text" inputmode="decimal" data-m="p'+w+'" value="'+esc(state.mes['p'+w]||'')+'"></td>'
-     +'<td><input type="text" inputmode="decimal" data-m="t'+w+'" value="'+esc(state.mes['t'+w]||'')+'"></td></tr>';
+  tips.push("Douleur nette à une articulation ou fatigue inhabituelle ? Fais la moitié, ou repose-toi.");
+  return '<div class="card"><b>Ton coach · semaine '+weekNo()+'</b><ul>'+tips.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>';
+}
+
+function viewJour(){
+  const p=PLAN[sel];
+  let h='<div class="week">'+ORDER.map(d=>'<button data-day="'+d+'" class="'+(d===sel?"sel ":"")+(state.done[dateOf(d)]?"done":"")+'">'+PLAN[d].j.slice(0,3)+'<b>'+(state.done[dateOf(d)]?"✓":minutes(d))+'</b></button>').join("")+'</div>';
+  const n=ORDER.filter(d=>state.done[dateOf(d)]).length;
+  h+='<p class="mut" style="margin-top:8px">'+n+' séance'+(n>1?"s":"")+' sur 7 cette semaine</p>'+coach();
+  h+='<h2>'+p.j+' · '+p.t+'</h2><p class="mut">Environ '+minutes(sel)+' minutes : échauffement, '+PAUSE+' s de pause entre les exercices, retour au calme.</p>';
+  h+='<button class="btn main" id="start">▶ Démarrer la séance</button><h3>Au programme'+(p.tours?" · "+p.tours+" tours":"")+'</h3>';
+  p.ex().forEach(x=>{const e=EX[x.id];
+    h+='<div class="ex"><details><summary>'+e.n+'<span>Aide ▾</span></summary><p>'+e.how+'</p><p><a href="'+video(e)+'" target="_blank" rel="noopener">▶ Voir en vidéo</a></p></details><div class="v">'+(x.r?x.r+" répétitions":x.s+" secondes")+'</div></div>';
+  });
+  h+='<div class="row"><button class="btn" id="toggle">'+(state.done[dateOf(sel)]?"Annuler « fait »":"Marquer comme faite")+'</button></div>';
+  $("#view").innerHTML=h;
+}
+
+function chart(key,goal,label){
+  const pts=state.mes.filter(m=>m[key]);
+  if(pts.length<2)return '<p class="mut">La courbe de '+label+' apparaît après 2 mesures.</p>';
+  const vals=pts.map(m=>m[key]).concat(goal?[goal]:[]),min=Math.min(...vals)-1,max=Math.max(...vals)+1;
+  const t=pts.map(m=>Date.parse(m.d)),t0=t[0],span=t[t.length-1]-t0||1;
+  const x=i=>36+(t[i]-t0)/span*276,y=v=>130-(v-min)/(max-min)*115;
+  let s='<svg viewBox="0 0 320 150" role="img" aria-label="Évolution '+label+'">';
+  s+='<text x="0" y="18" fill="#94A0B0" font-size="10">'+Math.round(max)+'</text><text x="0" y="132" fill="#94A0B0" font-size="10">'+Math.round(min)+'</text>';
+  if(goal)s+='<line x1="36" x2="312" y1="'+y(goal)+'" y2="'+y(goal)+'" stroke="#5BC8C0" stroke-dasharray="4 4"/><text x="312" y="'+(y(goal)-4)+'" fill="#5BC8C0" font-size="10" text-anchor="end">objectif '+goal+'</text>';
+  s+='<polyline fill="none" stroke="#FF6B4A" stroke-width="2.5" points="'+pts.map((m,i)=>x(i)+","+y(m[key])).join(" ")+'"/>';
+  s+=pts.map((m,i)=>'<circle cx="'+x(i)+'" cy="'+y(m[key])+'" r="3" fill="#FF6B4A"/>').join("");
+  s+='<text x="36" y="147" fill="#94A0B0" font-size="10">'+frDate(pts[0].d)+'</text><text x="312" y="147" fill="#94A0B0" font-size="10" text-anchor="end">'+frDate(pts[pts.length-1].d)+'</text></svg>';
+  return s;
+}
+
+function viewSuivi(){
+  const last=[...state.mes].reverse().find(m=>m.p);
+  const p=last?last.p:91;
+  let h='<h2>Ton suivi</h2><div class="card"><b>'+p+' kg</b> · '+(p>86?'encore '+(Math.round((p-86)*10)/10)+' kg avant 86':'objectif atteint, bravo')+'<p class="mut">Départ : 91 kg · 1,80 m · '+Object.keys(state.done).length+' séance(s) au total</p></div>';
+  h+='<div class="card"><div class="fields"><label>Poids (kg)<input type="number" id="mp" step="0.1" min="50" max="160" inputmode="decimal"></label><label>Tour de taille (cm)<input type="number" id="mt" step="0.5" min="50" max="160" inputmode="decimal"></label></div><button class="btn main" id="add">Enregistrer</button><p class="mut" id="msg" style="margin-top:8px">Une fois par semaine, le matin à jeun. Taille mesurée au nombril, sans rentrer le ventre.</p></div>';
+  h+='<div class="card"><b>Poids (kg)</b>'+chart("p",86,"poids")+'</div><div class="card"><b>Tour de taille (cm)</b>'+chart("t",0,"tour de taille")+'</div>';
+  if(state.mes.length)h+='<div class="card"><table><tr><th>Date</th><th>Poids</th><th>Taille</th><th></th></tr>'+state.mes.map((m,i)=>'<tr><td>'+frDate(m.d)+'</td><td>'+(m.p||"–")+'</td><td>'+(m.t||"–")+'</td><td><button class="btn" data-del="'+i+'" aria-label="Supprimer">✕</button></td></tr>').reverse().join("")+'</table></div>';
+  h+='<p class="mut" style="margin-top:16px">Tes données restent sur cet appareil. Pense à les sauvegarder.</p><div class="row"><button class="btn" id="exp">Sauvegarder</button><label class="btn" for="imp">Restaurer</label><input id="imp" type="file" accept=".json,application/json" hidden></div>';
+  $("#view").innerHTML=h;
+}
+
+function viewAssiette(){
+  $("#view").innerHTML=`
+<h2>L'assiette fait la perte de poids</h2>
+<p class="mut">Le sport garde et dessine le muscle. Le ventre part surtout avec ce que tu manges. Vise 0,3 à 0,5 kg par semaine.</p>
+<div class="card"><h3 style="margin-top:0">À chaque repas</h3><ul>
+<li><b>Des protéines</b> (une paume ou deux) : œufs, poulet, poisson, skyr, fromage blanc, lentilles. Environ 130 à 140 g par jour.</li>
+<li><b>La moitié de l'assiette en légumes.</b></li>
+<li><b>Des féculents</b> : une poignée, un peu plus les jours de grosse séance.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Les 5 réflexes</h3><ul>
+<li>Un petit-déjeuner protéiné après la séance.</li>
+<li>Alcool : le moins possible en semaine.</li>
+<li>Pas de calories à boire : sodas, jus, sucre dans le café.</li>
+<li>1,5 à 2 litres d'eau par jour.</li>
+<li>Au moins 7 heures de sommeil.</li></ul></div>
+<p class="mut" style="margin-top:14px">Repères généraux. En cas de traitement, de tension, de cholestérol ou de diabète, vois avec ton médecin. À bientôt 50 ans, demande-lui aussi avis avant le HIIT.</p>`;
+}
+
+function render(){
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"));
+  ({jour:viewJour,suivi:viewSuivi,assiette:viewAssiette})[tab]();
+}
+
+/* ---------- Clics ---------- */
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.tab;render();scrollTo(0,0);}};
+$("#view").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.day!==undefined)sel=+b.dataset.day;
+  else if(b.dataset.del!==undefined){if(!confirm("Supprimer cette mesure ?"))return;state.mes.splice(+b.dataset.del,1);save();}
+  else if(b.id==="start")return play(sel);
+  else if(b.id==="toggle"){const d=dateOf(sel);if(state.done[d])delete state.done[d];else{state.done[d]=1;state.start=state.start||d;}save();}
+  else if(b.id==="add"){
+    const p=parseFloat($("#mp").value)||0,t=parseFloat($("#mt").value)||0;
+    if(!(p>=50&&p<=160)&&!(t>=50&&t<=160)){$("#msg").textContent="Saisis un poids ou un tour de taille valide (entre 50 et 160).";return;}
+    const d=iso(new Date()),old=state.mes.find(m=>m.d===d)||{};
+    state.mes=state.mes.filter(m=>m.d!==d).concat({d,p:p||old.p||0,t:t||old.t||0}).sort((a,b)=>a.d.localeCompare(b.d));save();
   }
-  h+='</tbody></table><div class="card" style="margin-top:16px"><p><b>Comment te peser.</b> Une fois par semaine, le même jour, le matin, à jeun, après être passé aux toilettes. Ne regarde jamais une pesée isolée : c\'est la tendance sur trois semaines qui compte. Le poids peut monter d\'un kilo du jour au lendemain pour du sel, de l\'eau ou une nuit courte, sans qu\'un gramme de gras soit en cause.</p></div>';
-  h+='<h2>Tes données</h2><p class="lede">Tout reste sur cet appareil. Exporte une sauvegarde de temps en temps.</p>'
-   +'<div class="card"><div class="dbtns"><button class="primary" id="dExport">Exporter</button>'
-   +'<button class="ghost" id="dCopy">Copier</button><label class="ghost" for="dFile">Restaurer</label>'
-   +'<input id="dFile" type="file" accept="application/json,.json" style="position:absolute;width:1px;height:1px;opacity:0"></div>'
-   +'<div class="dmsg" id="dMsg"></div><ul><li>Ne fais jamais « effacer les données du site » dans les réglages du navigateur.</li></ul></div>';
-  document.getElementById('suivi').innerHTML=h;
-  const count=()=>{const n=Object.keys(state.grid).length;const el=document.getElementById('gCount');
-    if(el)el.textContent=n+' séance'+(n>1?'s':'')+' au compteur.'+(n>=24?' Le rythme est pris.':'');};
-  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{
-    const k=b.dataset.g,on=!state.grid[k];
-    if(on)state.grid[k]=1;else delete state.grid[k];
-    b.setAttribute('aria-pressed',on);save();count();});
-  document.querySelectorAll('[data-m]').forEach(i=>i.oninput=e=>{state.mes[e.target.dataset.m]=e.target.value;save();});
-  count();wireData();
+  else if(b.id==="exp"){
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:"application/json"}));
+    a.download="sauvegarde-20min-"+iso(new Date())+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return;
+  }
+  else return;
+  render();
+});
+$("#view").addEventListener("change",e=>{
+  if(e.target.id!=="imp"||!e.target.files[0])return;
+  e.target.files[0].text().then(txt=>{
+    const d=JSON.parse(txt);
+    if(!d||!Array.isArray(d.mes)||typeof d.done!=="object")throw 0;
+    state={done:d.done,start:/^\d{4}-\d\d-\d\d$/.test(d.start)?d.start:undefined,mes:d.mes.map(m=>({d:String(m.d).replace(/[^\d-]/g,""),p:+m.p||0,t:+m.t||0}))};save();render();
+  }).catch(()=>alert("Ce fichier n'est pas une sauvegarde valide."));
+});
+
+/* ---------- Minuteur ---------- */
+let P=null,audio=null,lock=null;
+function beep(freq,dur){
+  if(!audio)return;
+  const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;g.gain.value=.25;
+  o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur);
 }
+async function awake(){try{lock=await navigator.wakeLock.request("screen");}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(P&&!document.hidden)awake();});
 
-function wireData(){
-  const show=(t,err)=>{const m=document.getElementById('dMsg');if(m){m.textContent=t;m.className='dmsg'+(err?' err':'');}};
-  const payload=()=>JSON.stringify({app:'prog30',version:2,exporte:new Date().toISOString(),data:state},null,2);
-  const ex=document.getElementById('dExport');if(!ex)return;
-  ex.onclick=()=>{try{
-    const url=URL.createObjectURL(new Blob([payload()],{type:'application/json'}));
-    const a=document.createElement('a');a.href=url;a.download='sauvegarde-30min-'+new Date().toISOString().slice(0,10)+'.json';
-    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
-    show("Sauvegarde enregistrée.");}catch(e){show("Enregistrement impossible. Utilise « Copier ».",1);}};
-  document.getElementById('dCopy').onclick=async()=>{
-    try{await navigator.clipboard.writeText(payload());show("Copié.");}catch(e){show("Copie refusée.",1);}};
-  document.getElementById('dFile').onchange=e=>{
-    const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
-    const r=new FileReader();
-    r.onload=()=>{try{
-      const o=JSON.parse(r.result);const d=(o&&o.data&&typeof o.data==='object')?o.data:o;
-      if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('x');
-      state={chk:{},notes:{},grid:{},mes:{},...d};save();renderAll();go('suivi');show("Sauvegarde restaurée.");
-    }catch(err){show("Ce fichier n'est pas une sauvegarde valide.",1);}};
-    r.readAsText(f);};
+function play(day){
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();}catch(e){}
+  P={date:iso(new Date()),list:steps(day),i:0,paused:false};
+  $("#player").hidden=false;document.body.style.overflow="hidden";awake();
+  go(0);P.timer=setInterval(tick,200);
 }
-
-/* ================= CHARGES ================= */
-function renderProg(){
-  document.getElementById('prog').innerHTML=`
-<h2>Régler tes charges</h2>
-<p class="lede">Les kilos indiqués dans les séances sont des points de départ pour un homme de ton gabarit qui reprend. Le vrai réglage se fait dès la première séance, avec une règle unique.</p>
-
-<div class="card"><h3 style="margin-top:0">La règle des 2 répétitions</h3><p>À la fin de chaque série, tu dois avoir l'impression de pouvoir en faire <b>2 de plus, mais pas 5</b>.</p>
-<ul><li>Tu aurais pu en faire 5 de plus → la charge est trop légère, monte de 2 kg.</li>
-<li>Tu n'as pas fini la série proprement → trop lourd, descends de 2 kg.</li>
-<li>Tu réussis toutes tes séries deux séances de suite → monte de 2 kg la fois suivante.</li></ul></div>
-
-<h3>Point de départ récapitulatif</h3>
-<div class="card"><table><thead><tr><th>Exercice</th><th>Charge de départ</th></tr></thead><tbody>
-<tr><td style="font-family:Archivo;color:#D3D8E0">Développé couché</td><td>10 kg dans chaque main</td></tr>
-<tr><td style="font-family:Archivo;color:#D3D8E0">Rowing à un bras</td><td>14 kg</td></tr>
-<tr><td style="font-family:Archivo;color:#D3D8E0">Développé épaules</td><td>8 kg dans chaque main</td></tr>
-<tr><td style="font-family:Archivo;color:#D3D8E0">Goblet squat</td><td>1 haltère de 14 kg</td></tr>
-<tr><td style="font-family:Archivo;color:#D3D8E0">Soulevé de terre roumain</td><td>12 kg dans chaque main</td></tr>
-<tr><td style="font-family:Archivo;color:#D3D8E0">Fente bulgare</td><td>8 kg dans chaque main</td></tr>
-<tr><td style="font-family:Archivo;color:#D3D8E0">Hip thrust</td><td>1 haltère de 14 kg</td></tr>
-<tr><td style="font-family:Archivo;color:#D3D8E0">Montée sur banc</td><td>8 kg dans chaque main</td></tr>
-<tr><td style="font-family:Archivo;color:#D3D8E0">Mollets</td><td>14 kg dans chaque main</td></tr>
-<tr><td style="font-family:Archivo;color:#D3D8E0">Kettlebell swing</td><td>8 kg</td></tr>
-<tr><td style="font-family:Archivo;color:#D3D8E0">Sangles, roue, gainage</td><td>poids du corps</td></tr>
-</tbody></table></div>
-
-<h2>Quand 14 kg deviennent légers</h2>
-<p class="lede">Ça arrivera vers la sixième semaine. La solution n'est pas d'acheter plus lourd, mais de rendre le même poids plus difficile. Trois leviers, dans cet ordre.</p>
-<div class="card"><ul>
-<li><b>1 · Les répétitions.</b> Passe de 12 à 15, puis à 18. Un muscle poussé à 2 répétitions de l'échec travaille autant à charge légère qu'à charge lourde.</li>
-<li><b>2 · Le tempo.</b> Une descente en 4 secondes au lieu de 2 double presque le temps sous tension. Un développé à 12 kg lentement est plus dur qu'à 16 kg lâché d'un coup.</li>
-<li><b>3 · Les sangles.</b> Ton matériel le plus sous-estimé : l'angle du corps est un réglage de charge continu et sans limite. Un pas en arrière et l'exercice devient dur.</li>
-</ul></div>
-
-<h2>Le cycle de 4 semaines</h2>
-<div class="card"><ul>
-<li><b>Semaine 1 — installation.</b> Charges confortables, technique soignée.</li>
-<li><b>Semaine 2 — progression.</b> Ajoute 1 ou 2 répétitions par série.</li>
-<li><b>Semaine 3 — intensification.</b> Monte la charge, <i>ou</i> ralentis la descente, <i>ou</i> raccourcis les repos. Un seul des trois à la fois.</li>
-<li><b>Semaine 4 — allégée.</b> Deux tiers du volume habituel. C'est la semaine où le corps encaisse les trois précédentes. À 49 ans, la sauter finit toujours par se payer.</li>
-</ul><p>Puis on recommence un cran au-dessus.</p></div>`;
-}
-
-/* ================= ASSIETTE ================= */
-function renderNut(){
-  document.getElementById('nut').innerHTML=`
-<h2>Le levier décisif</h2>
-<p class="lede">Autant le dire franchement : l'entraînement ne fera pas la perte de gras. Trente minutes brûlent 250 à 400 calories, l'équivalent d'un apéritif. Ce que l'entraînement fait, et que rien d'autre ne fait, c'est <b>garder ton muscle pendant que tu perds du poids</b>. Sans lui, tu perdrais moins de gras et plus de muscle, et tu finirais plus mou à poids égal.</p>
-
-<h3>Les protéines, d'abord</h3>
-<div class="card"><p>Le point le plus important, et de loin. Vise <b>150 à 165 g par jour</b>, réparties sur quatre prises. Deux effets : ça protège le muscle en déficit, et ça cale mieux que tout le reste.</p>
-<ul><li>Le petit-déjeuner est le repas où presque tout le monde en manque. 30 g dès le matin change la journée entière : œufs, fromage blanc, skyr, jambon.</li>
-<li>Repères : 100 g de poulet ≈ 25 g · 2 œufs ≈ 13 g · 200 g de fromage blanc ≈ 15 g · 150 g de poisson ≈ 30 g.</li>
-<li>Après la séance du matin, mange dans l'heure qui suit.</li></ul></div>
-
-<h3>Le déficit</h3>
-<div class="card"><p>Un déficit <b>modéré</b>, environ 400 kcal sous ton équilibre, suffit à perdre 0,4 à 0,5 kg par semaine. Plus agressif : tu perds du muscle, tu dors mal, tu craques le week-end et tu reprends tout.</p>
-<ul><li>Sans compter les calories : des portions de féculents un peu plus petites, des légumes à volonté, et deux ou trois habitudes en moins plutôt qu'un régime.</li>
-<li><b>L'alcool est souvent le premier levier après 45 ans.</b> Trois verres de vin, c'est 350 kcal qui ne calent pas du tout, plus une nuit dégradée qui rendra la séance du lendemain médiocre.</li>
-<li>Ne supprime pas les glucides : ce sont eux qui alimentent tes séances. Réduis-les et place-les autour de l'entraînement.</li>
-<li>Les liquides sont le piège silencieux : jus, sodas, sucre dans le café, apéritifs.</li></ul></div>
-
-<h3>Ce qui cale</h3>
-<div class="card"><ul>
-<li><b>Volume et fibres</b> — légumes à chaque repas, soupes, salades. Même énergie, deux fois plus de satiété.</li>
-<li><b>Eau</b> — 2 à 2,5 L par jour. La soif se confond très souvent avec la faim.</li>
-<li><b>Sommeil</b> — moins de 6 h par nuit augmente mesurablement la faim le lendemain et fait perdre plus de muscle à déficit égal. C'est un levier de perte de gras, pas seulement de confort.</li>
-</ul></div>
-
-<div class="note">Ces repères sont d'ordre général. Si tu prends un traitement, si tu as du cholestérol, du diabète, de la tension ou un problème thyroïdien, parles-en à ton médecin avant de modifier ton alimentation. Un diététicien du sport reste la bonne adresse pour un plan vraiment adapté.</div>`;
-}
-
-/* ================= MÉTHODE ================= */
-function renderMeth(){
-  document.getElementById('meth').innerHTML=`
-<h2>Pourquoi ce programme</h2>
-<p class="lede">Perdre du gras sans perdre de muscle, en 30 minutes par jour : cet objectif impose trois choix.</p>
-
-<div class="card"><h3 style="margin-top:0">La force passe avant le cardio</h3><p>En déficit calorique, le corps puise dans le gras <b>et</b> dans le muscle. Ce qui l'oblige à garder le muscle, c'est un signal de force régulier. D'où trois séances de résistance par semaine, et un cardio en complément, jamais à leur place. Un programme à 80 % cardio te ferait maigrir, mais pas obtenir la silhouette que tu cherches.</p></div>
-
-<div class="card"><h3 style="margin-top:0">Full body, pas de split</h3><p>Avec cinq créneaux de 30 minutes, découper en « pectoraux », « dos », « jambes » serait une erreur : chaque muscle ne serait stimulé qu'une fois par semaine. Ici chaque groupe est touché deux à trois fois. C'est la fréquence, pas le volume par séance, qui protège le muscle en déficit.</p></div>
-
-<div class="card"><h3 style="margin-top:0">La densité remplace la durée</h3><p>Les blocs enchaînés permettent de caser en 20 minutes ce qui prendrait 40 minutes en séries classiques. Le prix à payer, c'est que ça pique. C'est le seul moyen d'avoir un vrai volume dans le temps dont tu disposes.</p></div>
-
-<h2>Les erreurs qui coûtent cher à 49 ans</h2>
-<div class="card"><ul>
-<li><b>Sauter l'échauffement.</b> Le matin, à froid, c'est la première cause de blessure. Quatre minutes, toujours.</li>
-<li><b>Vouloir aller trop vite.</b> Un déficit agressif fait fondre le muscle et brûle la motivation en six semaines.</li>
-<li><b>Négliger le sommeil.</b> Il pèse autant que l'alimentation sur la composition corporelle.</li>
-<li><b>Confondre courbature et douleur.</b> La courbature diffuse est normale. Une douleur nette, localisée, articulaire, qui revient au même mouvement : on s'arrête.</li>
-<li><b>Se juger dans le miroir chaque matin.</b> Photos toutes les 4 semaines, mêmes conditions, même lumière. C'est le seul juge honnête.</li>
-</ul></div>
-
-<h2>Quand ça bloque</h2>
-<div class="card"><ul>
-<li><b>Le poids stagne 3 semaines</b> — ce n'est pas le programme, c'est l'assiette. Regarde de ce côté avant d'ajouter du cardio.</li>
-<li><b>Tu es cassé le matin</b> — supprime le vendredi, garde lundi et mercredi. Le muscle se garde avec la force, pas avec les circuits.</li>
-<li><b>Tu n'as que 15 minutes</b> — fais l'échauffement et le premier bloc. Une demi-séance vaut infiniment mieux qu'une séance annulée.</li>
-</ul></div>
-
-<h2>Sécurité</h2>
-<div class="card"><ul>
-<li>Un avis médical avant de démarrer est raisonnable à 49 ans, en particulier en cas d'antécédents cardiovasculaires, de tension ou de sédentarité prolongée.</li>
-<li>Sur le sac : bandes ou gants obligatoires, et jamais de frappe poignet cassé.</li>
-<li>Sur les sangles : tire dessus avant chaque séance pour vérifier l'ancrage.</li>
-<li>Le jour de repos fait partie du programme.</li>
-</ul></div>`;
-}
-
-/* ================= VIDÉOS ================= */
-function renderLib(){
-  let h='<h2>Les vidéos</h2><p class="lede">Toutes en français. L\'étiquette au-dessus de chaque lien te dit à quoi t\'attendre — et quand la vidéo contient plusieurs exercices, une phrase précise lequel prendre.</p>'
-   +'<input id="search" type="search" placeholder="Chercher un exercice…" autocomplete="off"><div id="libList"></div>';
-  document.getElementById('lib').innerHTML=h;
-  const list=document.getElementById('libList');
-  const draw=(f='')=>{
-    const q=f.toLowerCase().trim();let out='';
-    Object.keys(CAT).forEach(c=>{
-      const items=Object.entries(EX).filter(([,e])=>e.c===c&&(!q||(e.n+' '+e.vt).toLowerCase().includes(q)));
-      if(!items.length)return;
-      out+='<div class="lib-cat">'+CAT[c]+'</div>';
-      items.forEach(([,e])=>{out+='<div class="lib-i"><div class="ex-n">'+esc(e.n)+'</div>'+howHTML(e)+vidHTML(e)+'</div>';});
-    });
-    list.innerHTML=out||'<p style="color:var(--slate)">Rien ne correspond. Essaie « squat », « sangles », « abdos » ou « boxe ».</p>';
-  };
+const counting=()=>P.list[P.i].reps&&!P.brk;   /* série en répétitions, sans pause en cours */
+function show(){
+  const x=P.list[P.i],nx=P.list.slice(P.i+1).find(y=>y.type==="work");
+  const rest=x.type==="rest"||P.brk>0;
+  $("#player").className=rest?"rest":"work";
+  $("#pPhase").textContent=P.brk>0?"Pause":x.type==="rest"?"Pause · prépare-toi":counting()?"Répétitions restantes":"Effort";
+  $("#pCount").textContent=x.bloc;
+  $("#pName").textContent=x.name;$("#pVar").textContent=x.sub;
+  $("#pNext").textContent=x.type==="rest"?"":nx?"Ensuite : "+nx.name:"Dernier effort !";
+  $("#pPause").textContent=P.paused?"Reprendre":"Arrêt chrono";
+  $("#pReps").hidden=!counting();
+  $("#pPause").hidden=!!counting();
+  $("#pSkip").textContent=counting()?"Terminé ✓":"Passer ▶";
   draw();
-  document.getElementById('search').oninput=e=>draw(e.target.value);
 }
+function draw(){
+  const x=P.list[P.i],sec=Math.ceil((P.brk>0?P.brk:P.left)/1000);
+  $("#pTime").textContent=counting()?P.reste:sec;
+  $("#pBar i").style.width=((P.i+(x.reps?1-P.reste/x.reps:1-P.left/(x.s*1000)))/P.list.length*100)+"%";
+  return sec;
+}
+function tick(){
+  const now=Date.now(),dt=now-P.last;P.last=now;
+  if(P.paused||counting())return;
+  if(P.brk>0){P.brk-=dt;if(P.brk<=0){P.brk=0;beep(1040,.45);show();return;}}
+  else{P.left-=dt;if(P.left<=0)return go(P.i+1,true);}
+  const sec=draw();
+  if(sec<=3&&sec!==P.shown){beep(660,.12);P.shown=sec;}
+}
+function go(i,sound){
+  if(i>=P.list.length)return finish();
+  P.i=Math.max(0,i);const x=P.list[P.i];
+  P.left=x.s*1000;P.reste=x.reps||0;P.brk=0;P.paused=false;P.shown=null;P.last=Date.now();
+  if(sound)beep(x.type==="work"?1040:440,.45);
+  show();
+}
+function close(){clearInterval(P.timer);P=null;$("#player").hidden=true;document.body.style.overflow="";if(lock){lock.release().catch(()=>{});lock=null;}render();}
+function finish(){
+  state.start=state.start||P.date;state.done[P.date]=1;save();beep(1320,.8);close();
+  alert("Séance terminée, bravo !");
+}
+$("#pReps").onclick=e=>{
+  const b=e.target.closest("button");if(!b||!P)return;
+  if(b.dataset.n){P.reste=Math.max(0,P.reste-+b.dataset.n);if(!P.reste)return go(P.i+1,true);draw();}
+  else{P.brk=30000;P.shown=null;P.last=Date.now();show();}
+};
+$("#pPause").onclick=()=>{P.paused=!P.paused;P.last=Date.now();$("#pPause").textContent=P.paused?"Reprendre":"Arrêt chrono";};
+$("#pSkip").onclick=()=>{if(P.brk>0){P.brk=0;P.paused=false;show();}else go(P.i+1,!!counting());};
+$("#pPrev").onclick=()=>go(P.i-1);
+$("#pQuit").onclick=()=>{if(confirm("Quitter la séance en cours ?"))close();};
 
-function renderAll(){renderSem();renderVentre();renderSuivi();renderNut();renderProg();renderMeth();renderLib();}
-function go(tab){
-  ['sem','ventre','suivi','nut','prog','meth','lib','seance'].forEach(x=>document.getElementById(x).classList.add('hide'));
-  document.getElementById(tab).classList.remove('hide');
-  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
-  window.scrollTo({top:0});
-}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
-(async()=>{await load();renderAll();})();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-}
+render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
-  "name": "30 MIN — Programme",
-  "short_name": "30 MIN",
-  "description": "Perdre du gras en gardant le muscle. Six séances par semaine.",
+  "name": "20 MIN — Calisthénie & HIIT",
+  "short_name": "20 MIN",
+  "description": "Perdre du gras en gardant le muscle. Un défi guidé chaque jour, avec minuteur.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./",
